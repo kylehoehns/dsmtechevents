@@ -2,9 +2,5 @@
   "pmi": {
     "kind": "fetch",
     "since": "2026-11-29"
-  },
-  "techbrew": {
-    "kind": "fetch",
-    "since": "2026-11-28"
   }
 }
