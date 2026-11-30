@@ -1,1 +1,62 @@
-{}
+{
+  "cijug": {
+    "kind": "details",
+    "since": "2026-11-29"
+  },
+  "pyowa": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "iadnug": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "webgeeks": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "devopsdsm": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "aws": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "dsmai": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "producttank": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "uxdsm": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "mobile": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "dsmdata": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "alf": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "azure": {
+    "kind": "fetch",
+    "since": "2026-11-29"
+  },
+  "idpa": {
+    "kind": "details",
+    "since": "2026-11-29"
+  },
+  "scrum-masters": {
+    "kind": "details",
+    "since": "2026-11-29"
+  }
+}
