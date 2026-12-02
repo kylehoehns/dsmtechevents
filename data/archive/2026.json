@@ -1278,5 +1278,16 @@
   "venue": "Paragon IT Professionals - Gray’s Landing Conference Room",
   "url": "https://pmi-centraliowa.org/calendar?eventId=48197",
   "description": "Join the PMI Central Iowa Chapter for a refreshed State of the Employment Market panel discussion by Paragon IT. This engaging conversation will explore current hiring market factors, trends impacting full-time job searches, the evolving landscape of contract work, and the growing demand. This is an event will have open to the community, so, bring a friend. Refreshments provided."
+ },
+ {
+  "id": "pyowa-317271099",
+  "group": "pyowa",
+  "title": "Wordle Solving Strategies in Rust and Python",
+  "start": "2026-12-01T23:30:00.000Z",
+  "end": "2026-12-02T01:00:00.000Z",
+  "venue": "Source Allies",
+  "going": 8,
+  "url": "https://www.meetup.com/pyowa-iowa-python-user-group/events/317271099/",
+  "description": "How good is your Wordle strategy, and could a different approach improve your chances of solving the puzzle in fewer guesses? Join Pyowa on Tuesday, December 1st, as Rusty Jones, TUFLOW Technical Lead, explores the programming and problem-solving behind an automated Wordle solver. Rusty will demonstrate a tool designed to compare different Wordle-solving strategies, looking at how they perform in terms of win rate and average number of guesses. Originally written in Rust for speed, the project also raises some interesting questions about Python performance. How much slower is Python? Can"
  }
 ]
