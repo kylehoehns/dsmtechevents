@@ -1289,5 +1289,16 @@
   "going": 8,
   "url": "https://www.meetup.com/pyowa-iowa-python-user-group/events/317271099/",
   "description": "How good is your Wordle strategy, and could a different approach improve your chances of solving the puzzle in fewer guesses? Join Pyowa on Tuesday, December 1st, as Rusty Jones, TUFLOW Technical Lead, explores the programming and problem-solving behind an automated Wordle solver. Rusty will demonstrate a tool designed to compare different Wordle-solving strategies, looking at how they perform in terms of win rate and average number of guesses. Originally written in Rust for speed, the project also raises some interesting questions about Python performance. How much slower is Python? Can"
+ },
+ {
+  "id": "azure-317500031",
+  "group": "azure",
+  "title": "How AI (helped) Built A 6 Figure Business",
+  "start": "2026-12-02T18:00:00.000Z",
+  "end": "2026-12-02T19:00:00.000Z",
+  "online": true,
+  "going": 19,
+  "url": "https://www.meetup.com/iowa-microsoft-azure-user-group/events/317500031/",
+  "description": "AI didn't build this business. It helped, and this talk is about what that help actually looked like. Alec walks through the full history of a real product built on Azure, .NET, and Angular, from the first idea to six figures in revenue. He covers where AI saved weeks, where it made confident mistakes that had to be torn out by hand, and the development workflow. You'll leave with: • An honest picture of where AI speeds up building a product and where it slows you down • A workflow you can apply to your own .NET and Angular projects • A view of how AI-assisted development is changing for"
  }
 ]
