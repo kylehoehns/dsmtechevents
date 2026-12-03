@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-10T17:56:39.906Z",
+  "fetchedAt": "2026-12-03T23:21:25.443Z",
   "logo": null,
   "events": [
     {
@@ -32,6 +32,24 @@
         "height": 400
       },
       "added": "2026-10-14T19:28:00.924Z"
+    },
+    {
+      "id": "iot-ff-december-2026",
+      "sourceId": "ff-december-2026",
+      "title": "Firmware Fellowship - December 2026",
+      "start": "2026-12-11T01:00:00.000Z",
+      "end": "2026-12-11T02:00:00.000Z",
+      "allDay": false,
+      "url": "https://iowansofthings.com/ff-december-2026",
+      "description": "Join us for Firmware Fellowship for our summer series! This technical discussion series focuses on embedded firmware development best practices and provides a forum for developers to share expertise and learn from each other. We meet in a casual setting to share what we know and to learn from you! Don’t be afraid to join us, there won’t be any pop quizzes!\n\nCome nerd out with us on October 8th! We’ll be doing an open-source project review for an LED panel project. You are welcome to bring your current projects, in any state of completion to share!\n\n## Event Agenda\n• 6:45 - Doors Open\n• 7:00 - Technical presentation and/or discussion\n• 7:45 - Wrap up and pick next month’s topic\n• 8:00 - Event conclusion",
+      "venue": "Area515, Des Moines Maker Space",
+      "address": "108 Jefferson Avenue, Des Moines, IA 50314",
+      "image": "https://iowansofthings.com/assets/images/banner_firmware_fellowship_2026_12.png",
+      "imageSize": {
+        "width": 1400,
+        "height": 400
+      },
+      "added": "2026-12-03T23:21:25.443Z"
     }
   ]
 }
