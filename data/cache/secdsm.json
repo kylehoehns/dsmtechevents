@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-11T23:21:27.075Z",
+  "fetchedAt": "2026-12-03T19:21:27.519Z",
   "logo": "https://secdsm.org/images/og-logo.png",
   "events": [
     {
@@ -17,12 +17,12 @@
     {
       "id": "secdsm-2026-12-03",
       "sourceId": "2026-12-03",
-      "title": "Everything is a Date & DIY Flipper Zero",
+      "title": "The Wild, Wild IDS",
       "start": "2026-12-04T00:00:00.000Z",
       "end": "2026-12-04T02:30:00.000Z",
       "allDay": false,
       "url": "https://secdsm.org/#schedule",
-      "description": "Doors open at 6 PM.\n\n**7:00 PM · Everything is a Date** — Craig Leabhart\nTips and tricks to make Excel work for you. Because why work harder when you can work smarter.\n\n**7:25 PM · DIY Flipper Zero** — Jacob Schubert\nA flipper zero at 20 dollars cost",
+      "description": "Doors open at 6 PM.\n\n**7:00 PM · The Wild, Wild IDS** — K. Reid Wightman\nA deep dive into the Suricata IDS engine, covering some common pitfalls especially with industrial and IOT protocols. We will dive deep into the IDS rule syntax, and cover: flow, pipelining, and preprocessors.",
       "venue": "T12 Distillery at The Foundry",
       "address": "111 S 11th St, Ste 100, West Des Moines, IA 50265"
     },
