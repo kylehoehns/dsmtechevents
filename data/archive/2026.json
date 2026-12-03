@@ -1300,5 +1300,16 @@
   "going": 19,
   "url": "https://www.meetup.com/iowa-microsoft-azure-user-group/events/317500031/",
   "description": "AI didn't build this business. It helped, and this talk is about what that help actually looked like. Alec walks through the full history of a real product built on Azure, .NET, and Angular, from the first idea to six figures in revenue. He covers where AI saved weeks, where it made confident mistakes that had to be torn out by hand, and the development workflow. You'll leave with: • An honest picture of where AI speeds up building a product and where it slows you down • A workflow you can apply to your own .NET and Angular projects • A view of how AI-assisted development is changing for"
+ },
+ {
+  "id": "devopsdsm-317271205",
+  "group": "devopsdsm",
+  "title": "NixOS: Functional Programming for Your Operating System",
+  "start": "2026-12-03T00:00:00.000Z",
+  "end": "2026-12-03T01:00:00.000Z",
+  "venue": "Source Allies",
+  "going": 13,
+  "url": "https://www.meetup.com/devopsdsm/events/317271205/",
+  "description": "NixOS: Functional Programming for Your Operating System What if your entire operating system, including every package, configuration file, and service, could be defined as the output of a pure function? Join DevOpsDSM on Wednesday, December 2nd, as Matt Morrison and Chase Sunstrom from Source Allies introduces NixOS and explores how ideas from functional programming can change the way we configure, manage, and maintain operating systems. Traditional Linux environments can come with familiar frustrations, including conflicting dependencies, inconsistent configurations, unexpected issues after"
  }
 ]

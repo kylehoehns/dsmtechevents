@@ -1,26 +1,10 @@
 {
-  "fetchedAt": "2026-12-02T15:21:26.200Z",
+  "fetchedAt": "2026-12-03T10:21:14.652Z",
   "logo": "https://secure.meetupstatic.com/photos/event/b/3/e/6/600_525706054.jpeg",
   "members": 1509,
   "pastCount": 122,
   "lastMet": "2026-11-06T00:00:00.000Z",
   "events": [
-    {
-      "id": "iadnug-316281444",
-      "sourceId": "316281444",
-      "allDay": false,
-      "title": "Social@.NET - 2026 Evening Social",
-      "start": "2026-09-03T22:30:00.000Z",
-      "end": "2026-09-04T00:30:00.000Z",
-      "description": "**Agenda**\nNo technical agenda! Come join us at Gilroy's to catch up, start up new conversations, and enjoy each other's company!\n\nWe will have appetizers to enjoy on the patio, so if you have the time, stop by and say hello!\n\n05:30pm-07:30pm - Social Time\n\n**Platinum Sponsor – QCI**\nSince 1995, QCI has grown to be one of the largest, Iowa-based, technology consulting firms, one client at a time. There is no secret to our success. We simply hire the best people and support a culture that is obsessed with delivering excellent service to our clients. In QCI, our clients have a partner that is large enough to provide highly skilled consultants across a wide area of expertise. Our dedication to client service has resulted in a long-term relationships through which we understand that placing the interests of our clients first is the key to being a trusted partner.\n\nFor more information, visit [https://www.qci.com](https://www.qci.com/)\n\n**Platinum Sponsor – Source Allies**\nSource Allies is a local technical consultancy who values collaboration, craftsmanship, and an ownership mentality. We provide a home to our teammates where we encourage each other to grow not only technically, but as peers & consultants. This is evident in the quality software we deliver to clients.\n\nLearn about our “ownership mentality” at: [https://www.sourceallies.com](https://www.sourceallies.com/)",
-      "url": "https://www.meetup.com/iadnug/events/316281444/",
-      "venue": "Gilroy's Kitchen + Pub + Patio",
-      "address": "1238 8th St, West Des Moines",
-      "online": false,
-      "hybrid": false,
-      "image": "https://secure.meetupstatic.com/photos/event/b/3/e/6/600_525706054.jpeg",
-      "going": 12
-    },
     {
       "id": "iadnug-316779818",
       "sourceId": "316779818",
