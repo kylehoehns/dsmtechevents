@@ -99,8 +99,9 @@
 
 - id: scrum-masters
   name: Scrum Masters of the Universe
-  short: Scrum Masters
+  short: SMOTU
   meetup: https://www.meetup.com/scrum-masters-of-the-universe/
+  discord: true
 
 - id: secdsm
   name: SecDSM Information Security Meetup
