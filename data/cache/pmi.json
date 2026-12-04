@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T08:45:20.814Z",
+  "fetchedAt": "2026-12-04T15:21:07.402Z",
   "logo": "https://pmi-centraliowa.org/static/img/logo-login.jpg",
   "events": [
     {
@@ -39,6 +39,45 @@
       "venue": "McDivitt Grove Cemetery",
       "address": "7001 Meredith Dr, Urbandale, IA, 50322",
       "added": "2026-11-23T23:21:12.649Z"
+    },
+    {
+      "id": "pmi-48425",
+      "sourceId": "48425",
+      "title": "Annual Meeting",
+      "start": "2026-12-29T23:30:00.000Z",
+      "end": "2026-12-30T02:00:00.000Z",
+      "allDay": false,
+      "url": "https://pmi-centraliowa.org/calendar?eventId=48425",
+      "description": "",
+      "venue": "Baratta's Restaurant",
+      "address": "2320 South Union, Des Moines, IA, 50315",
+      "added": "2026-12-04T15:21:07.402Z"
+    },
+    {
+      "id": "pmi-48426",
+      "sourceId": "48426",
+      "title": "Chapter Meeting - TBD",
+      "start": "2027-01-20T23:30:00.000Z",
+      "end": "2027-01-21T02:00:00.000Z",
+      "allDay": false,
+      "url": "https://pmi-centraliowa.org/calendar?eventId=48426",
+      "description": "",
+      "venue": "Urbandale Library",
+      "address": "3520 86th St, Urbandale, IA, 50322",
+      "added": "2026-12-04T15:21:07.402Z"
+    },
+    {
+      "id": "pmi-48427",
+      "sourceId": "48427",
+      "title": "Chapter Meeting - TBD",
+      "start": "2027-02-16T23:30:00.000Z",
+      "end": "2027-02-17T00:00:00.000Z",
+      "allDay": false,
+      "url": "https://pmi-centraliowa.org/calendar?eventId=48427",
+      "description": "",
+      "venue": "Urbandale Public Library",
+      "address": "3520 86th St, Urbandale, IA, 50322",
+      "added": "2026-12-04T15:21:07.402Z"
     },
     {
       "id": "pmi-48356",

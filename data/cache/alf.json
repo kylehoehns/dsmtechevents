@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-26T23:10:21.035Z",
+  "fetchedAt": "2026-12-04T15:21:07.402Z",
   "logo": "https://secure.meetupstatic.com/photos/event/7/6/7/a/600_517170330.jpeg",
   "members": 171,
   "pastCount": 14,
@@ -20,6 +20,23 @@
       "hybrid": false,
       "image": "https://secure.meetupstatic.com/photos/event/7/6/7/a/600_517170330.jpeg",
       "going": 25
+    },
+    {
+      "id": "alf-317702881",
+      "sourceId": "317702881",
+      "title": "The Evolution of the Analytics Team",
+      "start": "2027-01-22T14:30:00.000Z",
+      "end": "2027-01-22T16:30:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/analytics-leadership-forum-iowa/events/317702881/",
+      "description": "AI continues to require leaders to adjust how work is being done in the team. Recruiting new talent, determining what roles will be needed 1-2 years from now, developing your early talent and experts, and deciding how to utilize offshore or remote workers is all shifting.\n\nJoin us for a panel discussion on the evolution of the analytics team in 2-2027 and beyond. Panelists include:\n[Ryan Fye](https://www.linkedin.com/in/ryanfye/), Senior Director of Data Strategy at Casey's\n[Megan Modlin](https://www.linkedin.com/in/megan-modlin-47217358/), President of Source Allies\n[Michael Butts](https://www.linkedin.com/in/michael-butts-b9aa582/), CEO of Burtch Works\n\nAgenda:\n8:30 - 8:45 Networking\n8:45 - 9:45 Panel Discussion & Open Q&A\n9:45 - 10:15 Round Table Discussion\n10:15 - 10:30 Networking",
+      "venue": "Casey's Store Support Center",
+      "address": "1 SE Convenience Blvd, Ankeny, IA 50021",
+      "online": false,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/7/6/7/a/600_517170330.jpeg",
+      "going": 2,
+      "added": "2026-12-04T15:21:07.402Z"
     }
   ]
 }
