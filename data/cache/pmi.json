@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-24T06:59:19.978Z",
+  "fetchedAt": "2026-12-04T08:45:20.814Z",
   "logo": "https://pmi-centraliowa.org/static/img/logo-login.jpg",
   "events": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "pmi-48355",
       "sourceId": "48355",
-      "title": "Wreaths Across America",
+      "title": "Volunteer Event: Wreaths Across America",
       "start": "2026-12-19T16:00:00.000Z",
       "end": "2026-12-19T17:30:00.000Z",
       "allDay": false,

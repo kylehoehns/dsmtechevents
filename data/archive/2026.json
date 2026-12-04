@@ -1311,5 +1311,15 @@
   "going": 13,
   "url": "https://www.meetup.com/devopsdsm/events/317271205/",
   "description": "NixOS: Functional Programming for Your Operating System What if your entire operating system, including every package, configuration file, and service, could be defined as the output of a pure function? Join DevOpsDSM on Wednesday, December 2nd, as Matt Morrison and Chase Sunstrom from Source Allies introduces NixOS and explores how ideas from functional programming can change the way we configure, manage, and maintain operating systems. Traditional Linux environments can come with familiar frustrations, including conflicting dependencies, inconsistent configurations, unexpected issues after"
+ },
+ {
+  "id": "secdsm-2026-12-03",
+  "group": "secdsm",
+  "title": "Defaults and Detections & Doing Incident Response",
+  "start": "2026-12-04T00:00:00.000Z",
+  "end": "2026-12-04T02:30:00.000Z",
+  "venue": "T12 Distillery at The Foundry",
+  "url": "https://secdsm.org/#schedule",
+  "description": "Doors open at 6 PM. 7:00 PM · Defaults and Detections — Reid Wightman We look at default credentials, backdoor accounts, and how to write entirely passive network detections that can spot the use of these accounts on your network. 7:40 PM · Doing Incident Response — Jared Brees Some of the basics of what to expect as a responder when a larger incident hits"
  }
 ]

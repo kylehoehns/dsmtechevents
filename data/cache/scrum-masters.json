@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T15:20:04.146Z",
+  "fetchedAt": "2026-12-04T08:45:20.814Z",
   "logo": "https://secure.meetupstatic.com/photos/event/9/b/7/5/600_512859797.jpeg",
   "members": 7667,
   "pastCount": 231,
@@ -104,6 +104,23 @@
       "image": "https://secure.meetupstatic.com/photos/event/d/2/9/c/600_537233916.jpeg",
       "going": 15,
       "added": "2026-11-21T17:37:31.991Z"
+    },
+    {
+      "id": "scrum-masters-317696312",
+      "sourceId": "317696312",
+      "title": "Execution Intelligence: The AI Layer for Agile Foresight, Speed, and Proven ROI",
+      "start": "2027-01-13T18:00:00.000Z",
+      "end": "2027-01-13T19:00:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/scrum-masters-of-the-universe/events/317696312/",
+      "description": "Agile teams generate enormous amounts of data, yet most delivery leaders still can’t answer “What’s actually at risk?” without checking five tools, chasing down updates, and spending hours compiling a status report nobody trusts by the time it’s done. The real problem isn’t the tools. It’s the missing intelligence layer.\n​\nIn this session, Dr. Gloria, introduces Execution Intelligence: the AI layer that unifies siloed project data, eliminates the Admin Tax of manual status gathering, surfaces early warning signals, and connects daily execution directly to business outcomes and ROI.\n​\nAttendees will walk away with:\n\n* Why Agile alone can’t prove business value and what fills the gap\n* How AI eliminates the hours wasted hunting for information and compiling reports\n* How Execution Intelligence transforms scattered delivery data into predictive foresight\n* Practical steps to start layering AI into your delivery practice today\n\nThis isn’t a talk about AI in theory. It’s about what becomes possible when delivery leaders stop firefighting, reclaim their time, and start leading with foresight.",
+      "venue": "Online",
+      "address": null,
+      "online": true,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/d/a/d/b/600_537416027.jpeg",
+      "going": 1,
+      "added": "2026-12-04T08:45:20.814Z"
     }
   ]
 }
