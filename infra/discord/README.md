@@ -18,7 +18,7 @@ A group that already runs its own server gets a smaller section instead: give `d
   discord: https://discord.com/invite/aqcDKzVYw3
 ```
 
-Its section has only `#<id>-announcements`, which follows their server's announcement channel (see "Following a group's own server"), and whose topic sends people to their server to talk. There's no chat and no organizer role, so we don't start a second community next to theirs. Members still pick it in onboarding like any other group, which is the only way most of them would find it.
+Its section has only `#<tag>-announcements`, which follows their server's announcement channel (see "Following a group's own server"), and whose topic sends people to their server to talk. There's no chat and no organizer role, so we don't start a second community next to theirs. Members still pick it in onboarding like any other group, which is the only way most of them would find it.
 
 ## What it builds
 
@@ -29,15 +29,15 @@ Its section has only `#<id>-announcements`, which follows their server's announc
 - **Organizers** (hidden; every organizer role can see it, and so can `Organizer`, the role for organizers whose group has no section here): `#organizers`, one room for the organizers of all groups. It holds a pinned guide posted by the bot from `organizers.md`, edited in place like the rules.
 - **Admins** (hidden): `#mod-updates`
 - **For each group with `discord: true`**, a category named after the group's `short` name, containing:
-  - `#<id>-announcements`: only organizers post
-  - `#<id>-chat`
+  - `#<tag>-announcements`: only organizers post. `<tag>` is the group's `short` name, lowercased with spaces and punctuation dropped (`SMOTU` gives `#smotu-chat`). Changing `short` renames the channels in place, history kept.
+  - `#<tag>-chat`
   - `<short> member` role (e.g. "CIJUG member"): given by onboarding, not mentionable by members. No color: Discord colors a name by the highest colored role, so with one color per group most names would show whichever group sits on top, and that group would look favored.
   - `<short> organizer` role: no server-wide powers, and no block of its own in the member list (blocks show in role order, so one group's organizers would always sit on top). Inside its own category it can delete and pin messages, manage threads, and ping its member role. Discord has no permission for pinging one role only, so it can also ping @everyone, @here and other groups' roles there; organizers should ping only their own members.
-    - It can add channels to its category, and rename or delete the ones it adds; OpenTofu doesn't track those. They're always public: organizers can't change permissions, so they can't make a private channel. There are no private group channels on purpose; the shared `#organizers` is the only organizers-only space, and every group's organizers and the admins can see it. The organizer guide asks that their names start with the group's `id` (`cijug-study-group`); Discord can't enforce names. It can't rename or delete `#<id>-announcements` or `#<id>-chat`: each has its own overwrite denying Manage Channels, since a deleted one loses its history and breaks every plan.
+    - It can add channels to its category, and rename or delete the ones it adds; OpenTofu doesn't track those. They're always public: organizers can't change permissions, so they can't make a private channel. There are no private group channels on purpose; the shared `#organizers` is the only organizers-only space, and every group's organizers and the admins can see it. The organizer guide asks that their names start with the group's tag (`cijug-study-group`); Discord can't enforce names. It can't rename or delete `#<tag>-announcements` or `#<tag>-chat`: each has its own overwrite denying Manage Channels, since a deleted one loses its history and breaks every plan.
     - Discord ties creating channels in a category to managing the category, so organizers could delete the category itself (it asks them to type its name first). Its channels then fall out of it, and plans fail with "Failed to fetch channel". To rebuild it: `tofu state rm 'discord_category_channel.group["<id>"]'`, then apply; the apply makes a new category and moves its two channels back. Channels an organizer added have to be moved back by hand.
     - Removing a group through this repo deletes its two channels and its category. Channels its organizers added are left outside any category; delete them by hand.
   - The chat channel's topic links to the group's own page (`meetup`, else `website` or `eventbrite`), where people RSVP.
-- **For each group with an invite link**, a category named after the group's `short` name, containing only `#<id>-announcements` (read-only for everyone; the followed server's posts arrive through a webhook Discord adds). It's a text channel, not an announcement channel: Discord's Follow only offers text channels as a destination and the `<short> member` role. Its onboarding answer says the announcements come from their own Discord.
+- **For each group with an invite link**, a category named after the group's `short` name, containing only `#<tag>-announcements` (read-only for everyone; the followed server's posts arrive through a webhook Discord adds). It's a text channel, not an announcement channel: Discord's Follow only offers text channels as a destination and the `<short> member` role. Its onboarding answer says the announcements come from their own Discord.
 - **Onboarding**:
   - the nine Start Here and Community channels as defaults. Discord asks for at least 7, with 5 that members can post in (`#events` doesn't count, since members only reply there), so removing one of the five breaks onboarding.
   - one question, "Which user groups do you want to follow?", with an answer per group, A to Z, that grants the group's category and member role
@@ -92,7 +92,7 @@ Its section has only `#<id>-announcements`, which follows their server's announc
 For a group with an invite link, after the apply that makes its section:
 
 1. Ask the group's organizers first, and which of their channels is worth following. Following needs no permission from them, but our server shows in their channel's follower list.
-2. Join their server, open that announcement channel, click **Follow**, and pick `#<id>-announcements` here. It takes someone in both servers with Manage Webhooks here (an admin); the bot isn't in theirs, so it can't.
+2. Join their server, open that announcement channel, click **Follow**, and pick `#<tag>-announcements` here. It takes someone in both servers with Manage Webhooks here (an admin); the bot isn't in theirs, so it can't.
 3. Only posts they **Publish** in that channel are copied. If they unfollow or delete the channel, ours goes quiet; nothing breaks.
 
 ## Joining and leaving groups

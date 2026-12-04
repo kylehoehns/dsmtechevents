@@ -45,7 +45,7 @@ resource "discord_text_channel" "group_chat" {
   for_each  = local.groups
   server_id = var.server_id
   category  = discord_category_channel.group[each.key].id
-  name      = "${each.key}-chat"
+  name      = "${local.channel_prefix[each.key]}-chat"
   # The group's own page, where people RSVP, exactly as groups.yaml has it.
   topic = join(" ", compact([
     "${each.value.name}.",
@@ -74,7 +74,7 @@ resource "discord_news_channel" "group_announcements" {
   for_each                 = local.groups
   server_id                = var.server_id
   category                 = discord_category_channel.group[each.key].id
-  name                     = "${each.key}-announcements"
+  name                     = "${local.channel_prefix[each.key]}-announcements"
   topic                    = "News from ${each.value.short} organizers."
   position                 = local.group_channel_first[each.key]
   sync_perms_with_category = false
@@ -97,7 +97,7 @@ resource "discord_text_channel" "group_followed" {
   for_each  = local.follows
   server_id = var.server_id
   category  = discord_category_channel.group[each.key].id
-  name      = "${each.key}-announcements"
+  name      = "${local.channel_prefix[each.key]}-announcements"
   # The invite last, so no punctuation runs into the link.
   topic                    = "News from ${local.sections[each.key].short}, copied from their own Discord. Chat with them there: ${each.value}"
   position                 = local.group_channel_first[each.key]
