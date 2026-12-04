@@ -13,6 +13,11 @@ locals {
     for g in local.all_groups : g.id => g
     if try(g.discord, false) == true || can(regex(local.invite, tostring(try(g.discord, ""))))
   }
+  # Channel names start with the group's tag (`short`), lowercased with
+  # spaces and punctuation dropped: "SMOTU" gives #smotu-chat, "Web Geeks"
+  # #webgeeks-chat. Not the id, which the site and event ids use and which
+  # can't change.
+  channel_prefix = { for id, g in local.sections : id => lower(replace(g.short, "/[^A-Za-z0-9]/", "")) }
   # Sections of our own, with chat and organizers.
   groups = { for id, g in local.sections : id => g if g.discord == true }
   # Sections that follow the group's own server: id => its invite link.
