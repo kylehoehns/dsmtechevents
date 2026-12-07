@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T15:21:06.544Z",
+  "fetchedAt": "2026-12-07T19:04:17.883Z",
   "logo": "https://secure.meetupstatic.com/photos/event/5/5/7/600_514381367.jpeg",
   "members": 1133,
   "pastCount": 32,
@@ -69,7 +69,7 @@
       "online": false,
       "hybrid": false,
       "image": "https://secure.meetupstatic.com/photos/event/5/5/7/600_514381367.jpeg",
-      "going": 4,
+      "going": 5,
       "added": "2026-11-17T15:21:14.862Z"
     }
   ]
