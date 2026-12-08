@@ -92,9 +92,10 @@ test('the lineup names each host once, A to Z, and copes with gone groups and mi
     ...tuesdays(), rec('2026-02-02', { group: 'old' }), rec('2026-02-03', { group: 'removed' }),
     noGroup('2026-03-02', { title: 'Happy Hour', hostedBy: 'IA Women in Tech', url: 'https://example.com/first' }),
     noGroup('2026-04-02', { title: 'Happy Hour 2', hostedBy: 'IA Women in Tech' }),
-    noGroup('2026-05-04', { title: 'Code Camp', url: undefined }),
+    noGroup('2026-05-04', { title: 'Code Camp', headliner: true, url: undefined }),
+    noGroup('2026-06-01', { title: 'Traveling Roadshow' }), // a one-off: counted, not in the lineup
   ]);
-  assert.equal(events, 29);
+  assert.equal(events, 30);
   assert.deepEqual(lineup.map((l) => [l.name, l.url]), [
     ['Code Camp', null],
     ['IA Women in Tech', 'https://example.com/first'],

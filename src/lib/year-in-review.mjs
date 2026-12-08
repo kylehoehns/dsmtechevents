@@ -113,13 +113,14 @@ function missingMark(list) {
   };
 }
 
-// Everyone who ran something, A to Z: the groups, then the events with no
-// group under whoever hosted them, each name once. A group with no card on
+// Who played, A to Z, each name once: the groups, the named hosts of events
+// with no group, and the conferences (headliners). Any other event with no
+// group was a one-off: it counts in the year, but isn't in the lineup. A group with no card on
 // /groups/ (quiet for a year) links to its own page instead, and one no longer
 // in groups.yaml has no name to print.
 function lineup(list, byId) {
   const groups = [...new Set(list.flatMap((e) => e.groupIds))].map((id) => byId[id]).filter(Boolean)
     .map((g) => ({ name: g.short, id: g.id, ...(g.quiet ? { url: g.website ?? g.meetupUrl ?? null, out: true } : { url: `/groups/#${g.id}`, out: false }) }));
-  const others = list.filter((e) => !e.groupIds.length).map((e) => ({ name: e.hostedBy ?? e.title, url: e.url ?? null, out: true }));
+  const others = list.filter((e) => !e.groupIds.length && (e.hostedBy || e.headliner)).map((e) => ({ name: e.hostedBy ?? e.title, url: e.url ?? null, out: true }));
   return [...new Map([...others.reverse(), ...groups].map((l) => [l.name, l])).values()].sort(byName);
 }
