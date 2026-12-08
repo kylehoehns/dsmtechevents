@@ -1,5 +1,212 @@
 [
   {
+    "id": "iadnug-y1",
+    "group": "iadnug",
+    "title": "Blazor: forms that behave",
+    "start": "2025-02-04T23:00:00.000Z",
+    "end": "2025-02-04T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y1/"
+  },
+  {
+    "id": "webgeeks-y2",
+    "group": "webgeeks",
+    "title": "CSS layers: a tour",
+    "start": "2025-02-11T23:00:00.000Z",
+    "end": "2025-02-11T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y2/"
+  },
+  {
+    "id": "iadnug-y3",
+    "group": "iadnug",
+    "title": "AI for small teams",
+    "start": "2025-02-18T23:00:00.000Z",
+    "end": "2025-02-18T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y3/"
+  },
+  {
+    "id": "webgeeks-y4",
+    "group": "webgeeks",
+    "title": "Queues & topics",
+    "start": "2025-03-04T23:00:00.000Z",
+    "end": "2025-03-04T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y4/"
+  },
+  {
+    "id": "iadnug-y5",
+    "group": "iadnug",
+    "title": "Minimal APIs: a year in",
+    "start": "2025-03-11T23:00:00.000Z",
+    "end": "2025-03-11T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y5/"
+  },
+  {
+    "id": "iadnug-y6",
+    "group": "iadnug",
+    "title": "Agents that ask first",
+    "start": "2025-03-18T23:00:00.000Z",
+    "end": "2025-03-18T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y6/"
+  },
+  {
+    "id": "webgeeks-y7",
+    "group": "webgeeks",
+    "title": "Is the DOM enough?",
+    "start": "2025-04-01T23:00:00.000Z",
+    "end": "2025-04-01T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y7/"
+  },
+  {
+    "id": "iadnug-y8",
+    "group": "iadnug",
+    "title": "Blazor: forms that behave",
+    "start": "2025-04-08T23:00:00.000Z",
+    "end": "2025-04-08T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y8/"
+  },
+  {
+    "id": "webgeeks-y9",
+    "group": "webgeeks",
+    "title": "CSS layers: a tour",
+    "start": "2025-04-15T23:00:00.000Z",
+    "end": "2025-04-15T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y9/"
+  },
+  {
+    "id": "iadnug-y10",
+    "group": "iadnug",
+    "title": "AI for small teams",
+    "start": "2025-05-06T23:00:00.000Z",
+    "end": "2025-05-06T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y10/"
+  },
+  {
+    "id": "webgeeks-y11",
+    "group": "webgeeks",
+    "title": "Queues & topics",
+    "start": "2025-05-13T23:00:00.000Z",
+    "end": "2025-05-13T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y11/"
+  },
+  {
+    "id": "iadnug-y12",
+    "group": "iadnug",
+    "title": "Minimal APIs: a year in",
+    "start": "2025-05-20T23:00:00.000Z",
+    "end": "2025-05-20T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y12/"
+  },
+  {
+    "id": "iadnug-y13",
+    "group": "iadnug",
+    "title": "Agents that ask first",
+    "start": "2025-06-03T23:00:00.000Z",
+    "end": "2025-06-03T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y13/"
+  },
+  {
+    "id": "webgeeks-y14",
+    "group": "webgeeks",
+    "title": "Is the DOM enough?",
+    "start": "2025-06-10T23:00:00.000Z",
+    "end": "2025-06-10T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y14/"
+  },
+  {
+    "id": "webgeeks-y18",
+    "group": "webgeeks",
+    "title": "Rooftop social",
+    "start": "2025-06-20T23:00:00.000Z",
+    "end": "2025-06-20T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y18/"
+  },
+  {
+    "id": "iadnug-y15",
+    "group": "iadnug",
+    "title": "Blazor: forms that behave",
+    "start": "2025-09-09T23:00:00.000Z",
+    "end": "2025-09-09T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y15/"
+  },
+  {
+    "id": "webgeeks-y16",
+    "group": "webgeeks",
+    "title": "CSS layers: a tour",
+    "start": "2025-09-16T23:00:00.000Z",
+    "end": "2025-09-16T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y16/"
+  },
+  {
+    "id": "iadnug-y17",
+    "group": "iadnug",
+    "title": "AI for small teams",
+    "start": "2025-10-07T23:00:00.000Z",
+    "end": "2025-10-07T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y17/"
+  },
+  {
+    "id": "iadnug-y19",
+    "group": "iadnug",
+    "title": "Source generators: start here",
+    "start": "2025-11-03T23:00:00.000Z",
+    "end": "2025-11-03T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y19/"
+  },
+  {
+    "id": "webgeeks-y20",
+    "group": "webgeeks",
+    "title": "Grid & subgrid",
+    "start": "2025-11-04T23:00:00.000Z",
+    "end": "2025-11-04T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y20/"
+  },
+  {
+    "id": "iadnug-y21",
+    "group": "iadnug",
+    "title": "AI show and tell",
+    "start": "2025-11-05T23:00:00.000Z",
+    "end": "2025-11-05T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/iadnug/events/y21/"
+  },
+  {
+    "id": "webgeeks-y22",
+    "group": "webgeeks",
+    "title": "Lambda: cold starts",
+    "start": "2025-11-06T23:00:00.000Z",
+    "end": "2025-11-06T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y22/"
+  },
+  {
+    "id": "webgeeks-y23",
+    "group": "webgeeks",
+    "title": "View source night",
+    "start": "2025-11-06T23:00:00.000Z",
+    "end": "2025-11-06T23:45:00.000Z",
+    "venue": "Court Avenue Hub",
+    "url": "https://www.meetup.com/webgeeks/events/y23/"
+  },
+  {
     "id": "pyowa-2025",
     "group": "pyowa",
     "title": "Pyowa holiday social",

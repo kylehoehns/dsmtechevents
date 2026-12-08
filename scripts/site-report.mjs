@@ -20,6 +20,7 @@ const SITE_TAG = 'c4817706706548ee80786694560158f2';
 const KIND_NAMES = {
   rsvp: 'RSVP button', title: 'Event title', map: 'Map link', poster: 'Headliner poster',
   later: '"Further out" row', past: '"Recently" row', meetup: 'Groups page: Meetup', website: 'Groups page: website',
+  tour: 'Year in review',
 };
 
 // Pure: the summary that opens the report. Visits and views come as Web
@@ -86,7 +87,7 @@ export function renderTraffic({ days, pages, referrers, devices }) {
 const FROM_NAMES = {
   'this-week': 'This week', 'next-week': 'Next week', later: 'Later this month and after', further: 'Further out',
   headliners: 'Headliner posters', recent: '"Recently"', calendar: 'Calendar', search: 'Search results',
-  'group-filter': "One group's events", 'groups-page': 'Groups page', other: 'Elsewhere',
+  'group-filter': "One group's events", 'groups-page': 'Groups page', tour: 'Year in review', other: 'Elsewhere',
 };
 const APP_NAMES = { imessage: 'iMessage', slack: 'Slack', teams: 'Teams', discord: 'Discord', linkedin: 'LinkedIn', facebook: 'Facebook', x: 'X', whatsapp: 'WhatsApp', telegram: 'Telegram' };
 
@@ -94,7 +95,8 @@ const APP_NAMES = { imessage: 'iMessage', slack: 'Slack', teams: 'Teams', discor
 // where is clicks by part of the site, misses is search terms that found
 // nothing (already only those seen 3+ times), previews is link previews by
 // app; installs, opens and calendar (page loads that showed the calendar) are numbers.
-export function renderSignals({ where, misses, installs, opens, calendar, previews }) {
+// tours is a row per year page anyone opened or shared: { year, views, ends, shares, previews }.
+export function renderSignals({ where, misses, installs, opens, calendar, previews, tours = [] }) {
   const max = (rows) => Math.max(...rows.map((r) => r.clicks));
   const rows = (list, names) => list.map((r) => [names[r.key] ?? r.key, num(r.clicks), bar(r.clicks, max(list))]);
   return [
@@ -114,7 +116,22 @@ export function renderSignals({ where, misses, installs, opens, calendar, previe
     '',
     previews.length ? table(['App', 'Previews', ''], rows(previews, APP_NAMES)) : '_None yet._',
     '',
+    ...(tours.length ? [
+      '**Year in review**: a share is the button on the last slide (the share menu or a copied link), and previews are links to the page drawn in an app.',
+      '',
+      table(['Page', 'Views', 'Reached the end', 'Shared', 'Previews'], tours.map((t) => [`\`/year-in-review/${t.year}/\``, num(t.views), num(t.ends), num(t.shares), num(t.previews)])),
+      '',
+    ] : []),
   ].join('\n');
+}
+
+// Pure: the year pages' views (Web Analytics rows by path) and signals (rows
+// by year), as one row per year, newest first.
+export function tourRows({ paths, ends, shares, previews }) {
+  const views = paths.flatMap((r) => { const year = /^\/year-in-review\/(\d{4})\/?$/.exec(r.key)?.[1]; return year ? [{ key: year, clicks: r.views }] : []; });
+  const years = [...new Set([views, ends, shares, previews].flat().map((r) => r.key))].sort().reverse();
+  const of = (rows, year) => rows.filter((r) => r.key === year).reduce((n, r) => n + r.clicks, 0);
+  return years.map((year) => ({ year, views: of(views, year), ends: of(ends, year), shares: of(shares, year), previews: of(previews, year) }));
 }
 
 // Pure: query results in, Markdown out. rows are { key, clicks } with clicks
@@ -231,11 +248,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // totals use the weights. Points from before the weights count whole.
   const ONE = `SUM(_sample_interval * IF(double1 > 0, double1, 1.0))`;
   // Clicks out are the link kinds; the dataset also holds the site's own
-  // signals (search-miss, install, app-open, calendar, preview).
+  // signals (search-miss, install, app-open, calendar, preview, share, tour-end).
   const links = (days) => `${since(days)} AND blob1 IN (${Object.keys(KIND_NAMES).map((k) => `'${k}'`).join(', ')})`;
   const prev = `${links(14)} AND timestamp <= NOW() - INTERVAL '7' DAY`;
   const kindIs = (kind) => `${since(30)} AND blob1 = '${kind}'`;
-  const [week, month, kinds, [tw], [tp], [tm], where, misses, [installs], [opens], [calendar], previews] = await Promise.all([
+  const [week, month, kinds, [tw], [tp], [tm], where, misses, [installs], [opens], [calendar], previews, ends, shares, tourPreviews] = await Promise.all([
     query(`SELECT blob2 AS key, SUM(_sample_interval) AS clicks ${links(7)} GROUP BY key`, token),
     query(`SELECT blob2 AS key, SUM(_sample_interval) AS clicks ${links(30)} GROUP BY key`, token),
     query(`SELECT blob1 AS key, ${ONE} AS clicks ${links(30)} GROUP BY key ORDER BY clicks DESC`, token),
@@ -248,12 +265,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     query(`SELECT 'all' AS key, SUM(_sample_interval) AS clicks ${kindIs('app-open')}`, token),
     query(`SELECT 'all' AS key, SUM(_sample_interval) AS clicks ${kindIs('calendar')}`, token),
     query(`SELECT blob4 AS key, SUM(_sample_interval) AS clicks ${kindIs('preview')} GROUP BY key ORDER BY clicks DESC`, token),
+    ...['tour-end', 'share', 'preview'].map((kind) => query(`SELECT blob3 AS key, SUM(_sample_interval) AS clicks ${kindIs(kind)} AND blob3 != '' GROUP BY key`, token)),
   ]);
   const whole = (rows) => rows.map((r) => ({ ...r, clicks: Math.round(r.clicks) }));
   const totals = { week: Math.round(tw?.clicks ?? 0), prevWeek: Math.round(tp?.clicks ?? 0), month: Math.round(tm?.clicks ?? 0) };
   const now = new Date();
   const ago = (days) => new Date(now - days * 86_400_000);
-  const [tWeek, tPrev, tMonth, tDays, tPages, tRefs, tDevices] = await Promise.all([
+  const [tWeek, tPrev, tMonth, tDays, tPages, tRefs, tDevices, tPaths] = await Promise.all([
     traffic(token, 'date', ago(7), now, 10),
     traffic(token, 'date', ago(14), ago(7), 10),
     traffic(token, 'date', ago(30), now, 40),
@@ -261,13 +279,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     traffic(token, 'requestPath', ago(7), now, 10, 'count_DESC'),
     traffic(token, 'refererHost', ago(30), now, 8),
     traffic(token, 'deviceType', ago(30), now, 5),
+    traffic(token, 'requestPath', ago(30), now, 1000, 'count_DESC'),
   ]);
   // Visits from our own pages (moving between pages) aren't "where from".
   const referrers = tRefs.filter((r) => r.key !== 'dsmtechevents.com' && r.visits > 0);
   const report = renderHeadline({ week: tWeek, prevWeek: tPrev, month: tMonth, days: tDays, clicks: totals.week, prevClicks: totals.prevWeek })
     + '\n' + renderTraffic({ days: tDays, pages: tPages, referrers, devices: tDevices })
     + '\n' + renderReport({ week, month, kinds: whole(kinds), totals }, groupNames(path.resolve(import.meta.dirname, '..')))
-    + '\n' + renderSignals({ where: whole(where), misses, installs: installs?.clicks ?? 0, opens: opens?.clicks ?? 0, calendar: calendar?.clicks ?? 0, previews });
+    + '\n' + renderSignals({ where: whole(where), misses, installs: installs?.clicks ?? 0, opens: opens?.clicks ?? 0, calendar: calendar?.clicks ?? 0, previews, tours: tourRows({ paths: tPaths, ends, shares, previews: tourPreviews }) });
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
   console.log(report);
 }

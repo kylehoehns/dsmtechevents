@@ -36,6 +36,15 @@ test('the share image is served as ever, and a preview bot fetching it is counte
   assert.equal(await (await get('Slackbot-LinkExpanding 1.0')).text(), 'png');
   assert.equal(await (await get('Mozilla/5.0 (iPhone) Safari/604.1')).text(), 'png');
   assert.deepEqual(points, [{ blobs: ['preview', '', '', 'slack', ''], doubles: [1], indexes: ['none'] }]);
+  // A year page's own image says which year.
+  await worker.fetch(new Request('https://dsmtechevents.com/share/2026.png?v=130-21', { headers: { 'User-Agent': 'LinkedInBot/1.0' } }), env);
+  assert.deepEqual(points[1].blobs, ['preview', '', '2026', 'linkedin', '']);
+});
+
+test("a year page's share, last slide and links out are kept", () => {
+  assert.deepEqual(parseClick('{"kind":"share","event":"2026"}'), { kind: 'share', groups: [], event: '2026', from: '', term: '' });
+  assert.deepEqual(parseClick('{"kind":"tour-end","event":"2026"}'), { kind: 'tour-end', groups: [], event: '2026', from: '', term: '' });
+  assert.deepEqual(parseClick('{"kind":"tour","groups":["pyowa"],"event":"pyowa-1","from":"tour"}'), { kind: 'tour', groups: ['pyowa'], event: 'pyowa-1', from: 'tour', term: '' });
 });
 
 test('the Worker records a click per host group and serves everything else from assets', async () => {

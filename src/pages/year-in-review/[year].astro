@@ -1,0 +1,296 @@
+---
+// The year in review as a tour poster you swipe through:
+// /year-in-review/2026/. Only a year listed in data/years.yaml has a page;
+// nothing makes next year's, which may look nothing like this. What it says
+// comes from src/lib/year-in-review.mjs, plus the hand-written bits in that
+// file; a slide that stops being true is left out. src/scripts/tour.ts runs
+// the buttons and the games.
+import Layout from '../../layouts/Layout.astro';
+import { loadData } from '../../lib/data.mjs';
+import { site } from '../../lib/site.mjs';
+import { INKS, rings } from '../../lib/tour-art.mjs';
+import { yearInReview } from '../../lib/year-in-review.mjs';
+
+export const getStaticPaths = () => Object.keys(loadData().years).map((year) => ({ params: { year } }));
+
+const { year, events, groups, days, week, fake, ai, marks, lineup } = yearInReview(Astro.params.year!, loadData());
+const art = {
+  cover: rings({ seed: 41, cx: 430, cy: 520, r: 1050 }),
+  lineup: rings({ seed: 87, cx: 560, cy: 480, r: 1050 }),
+};
+const slides = ['Cover', 'Guess the day', week && 'The fullest week', fake && 'Tap the fake', ai && 'AI', marks && 'The missing punctuation mark', 'The lineup'].filter(Boolean);
+// An event's link out, counted like the rest of the site's (docs/ANALYTICS.md).
+const out = (e: { id: string; groupIds: string[]; url?: string | null }) => ({ href: e.url, target: '_blank', rel: 'noopener', 'aria-describedby': 'new-tab', 'data-click': 'tour', 'data-id': e.id, 'data-groups': e.groupIds.join(' ') });
+---
+<Layout bare title={`The ${year} Tour`} description={`A year of Des Moines tech meetups: ${events} events from ${groups} groups.`}
+  image={{ path: `/share/${year}.png?v=${events}-${groups}`, alt: `${year} Tour, Des Moines tech: ${events} events, ${groups} groups` }}>
+  <div class="tour on-art" data-stock="pink" data-year={year}>
+    <span id="new-tab" hidden>Opens in new tab</span>
+    <nav class="bars" aria-label="Slides">{slides.map((s) => <button type="button" aria-label={s}><i></i></button>)}</nav>
+    <main>
+      <section class="slide art" data-stock="pink" aria-label="Cover">
+        <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 1000">{art.cover.map((d, i) => <path d={d} class={`ring-${INKS[i % INKS.length]}`} />)}</svg>
+        <div class="in"><div class="bill">
+          <span class="tape"></span>
+          <h1>{year}<br />Tour</h1>
+          <p>A year of Des Moines tech meetups. {events} events on our list.</p>
+        </div></div>
+      </section>
+
+      <section class="slide game" data-stock="paper" aria-label="Guess the day">
+        <div class="in two">
+          <div class="txt" aria-live="polite">
+            <h2 data-after={days.headline}>Which day does Des Moines go out?</h2>
+            <p data-ask>Guess the day with the most events.</p>
+            {[['right', 'You got it: '], ['wrong', 'It’s ']].map(([when, lead]) => (
+              <p data-after-guess={when} hidden>{lead}{days.answer}{days.friday && <> The only Friday night show on our list was <a {...out(days.friday.event)}>{days.friday.text}</a>.</>}</p>
+            ))}
+          </div>
+          <div class="days">
+            {days.list.map((d) => (
+              <button type="button" data-pick={d.top ? 'right' : 'wrong'} class:list={{ top: d.top }} style={`--share:${d.share.toFixed(3)}`}><i></i><span>{d.name}</span> <b data-after-guess="any" hidden>{d.n}</b></button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {week && (
+      <section class="slide week" data-stock="pink" aria-label="The fullest week">
+        <div class="in">
+          <div class="txt"><h2>{week.headline}</h2><p>{week.text}</p></div>
+          <ul class="fest">
+            {week.days.map((d) => (
+              <li>
+                <p class="show-date">{d.weekday}<span>{d.day}</span></p>
+                <ul>{d.events.map(({ event, hosts }) => <li>{event.url ? <a {...out(event)}>{event.title}</a> : <span class="name">{event.title}</span>} <small>{hosts}</small></li>)}</ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      )}
+
+      {fake && (
+      <section class="slide game" data-stock="ink" aria-label="Tap the fake">
+        <div class="in two">
+          <div class="txt" aria-live="polite">
+            <h2 data-after={fake.reveal}>One was never on the bill</h2>
+            <p data-ask>{fake.real} of these were on a meetup calendar this year. We made one up. Tap the fake.</p>
+            <p data-after-guess="right" hidden>Nothing gets past you. The rest were all real.</p>
+            <p data-after-guess="wrong" hidden>Yours was real. So were the other {fake.others}.</p>
+          </div>
+          <ul class="fake">
+            {fake.items.map((f: any) => (
+              <li class:list={{ made: !f.event }}>
+                <button type="button" data-pick={f.event ? 'wrong' : 'right'}>{f.title}</button>
+                {f.event
+                  ? <p data-after-guess="any" hidden>{f.say} {f.event.url ? <a {...out(f.event)}>{f.by}, <span class="on-day">{f.date}</span></a> : <>{f.by}, {f.date}</>}</p>
+                  : <p class="stamp" data-after-guess="any" hidden>Made up</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      )}
+
+      {ai && (
+      <section class="slide" data-stock="blue" aria-label="AI">
+        <div class="in">
+          <div class="wave" aria-hidden="true">{ai.bars.map((tall: boolean, i: number) => <i class:list={{ tall }} style={tall ? `--i:${i}` : undefined}></i>)}</div>
+          <div class="txt">
+            <h2>You may have heard about AI</h2>
+            <p>Each bar is an event, January to December. The {ai.count} tall ones are about AI.</p>
+          </div>
+        </div>
+      </section>
+      )}
+
+      {marks && (
+      <section class="slide game" data-stock="paper" aria-label="The missing punctuation mark">
+        <div class="in two">
+          <div class="txt" aria-live="polite">
+            <h2 data-after={marks.headline}>One of these never showed up</h2>
+            <p data-ask>{events} event titles. Which mark did nobody use?</p>
+            <p data-after-guess="right" hidden>You got it. {marks.answer}</p>
+            <p data-after-guess="wrong" hidden>{marks.answer}</p>
+          </div>
+          <div class="marks">
+            {marks.list.map((m) => (
+              <button type="button" data-pick={m.n ? 'wrong' : 'right'} class:list={{ top: !m.n }}><span aria-hidden="true">{m.mark}</span><span class="sr-only">{m.name}</span> <b data-after-guess="any" hidden>{m.n}</b></button>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+
+      <section class="slide art lineup" data-stock="pink" aria-label="The lineup">
+        <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 1000">{art.lineup.map((d, i) => <path d={d} class={`ring-${INKS[(i + 1) % INKS.length]}`} />)}</svg>
+        <div class="in"><div class="bill">
+          <span class="tape"></span>
+          <h2>The {year} lineup</h2>
+          <ul class="names">
+            {lineup.map((l) => <li>{l.url ? <a href={l.url} {...(l.out && { target: '_blank', rel: 'noopener', 'aria-describedby': 'new-tab', 'data-click': 'tour', 'data-groups': l.id ?? '' })}>{l.name}</a> : l.name}</li>)}
+          </ul>
+          <p class="bye">See you in {year + 1}</p>
+          <div class="tour-acts">
+            <button type="button" class="b solid" id="share" data-url={new URL(`/year-in-review/${year}/`, site.url).href}>Share the tour</button>
+            <a class="b" href="/">See what’s coming up</a>
+          </div>
+          <p class="sr-only" role="status" id="share-status"></p>
+        </div></div>
+      </section>
+    </main>
+    <nav class="steps" aria-label="Back and next">
+      <button type="button" class="b" id="prev" disabled>Back</button>
+      <a href="/">dsmtechevents.com</a>
+      <button type="button" class="b" id="next">Next</button>
+    </nav>
+  </div>
+</Layout>
+
+<script>import '../../scripts/tour';</script>
+
+<style>
+/* Each slide is printed on one stock: paper, pink, blue or black. */
+.tour { --pale: #ffb3d6; position: fixed; inset: 0; background: var(--on-pink); font: 600 var(--fs-body)/1.5 var(--mono); }
+[data-stock="paper"] { --bg: var(--paper); --fg: var(--ink); }
+[data-stock="pink"] { --bg: var(--pink-fill); --fg: var(--on-pink); }
+[data-stock="blue"] { --bg: var(--blue-fill); --fg: var(--on-blue); }
+[data-stock="ink"] { --bg: var(--on-pink); --fg: var(--on-blue); }
+.tour :focus-visible { outline-color: currentColor; outline-offset: 3px; }
+.tour h1:focus, .tour h2:focus { outline: 0; } /* focused by script, to start reading there */
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2 { font: 900 clamp(2.75rem, min(12vw, 9vh), 5.25rem)/0.9 var(--display); text-transform: uppercase; text-wrap: balance; }
+a { text-underline-offset: 3px; }
+
+main { height: 100%; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slide { flex: 0 0 100%; height: 100%; position: relative; overflow: hidden auto; scroll-snap-align: start; scroll-snap-stop: always; scroll-padding: 54px 0 84px; background: var(--bg); color: var(--fg); }
+.in { position: relative; min-height: 100%; max-width: 1100px; margin: auto; padding: calc(54px + env(safe-area-inset-top)) 20px calc(84px + env(safe-area-inset-bottom)); display: grid; gap: 20px; align-content: center; }
+.txt { display: grid; gap: 14px; justify-items: start; align-content: center; }
+
+/* the progress bars on top, Back and Next below; tour.ts shows them */
+.bars, .steps { position: absolute; z-index: 5; left: 0; right: 0; max-width: 1100px; margin: auto; display: flex; color: var(--fg); visibility: hidden; }
+.ready .bars, .ready .steps { visibility: visible; }
+.tour:not(.on-art) :is(.bars, .steps) { background: var(--bg); }
+.bars { top: 0; gap: 4px; padding: env(safe-area-inset-top) 12px 0; }
+.bars button { flex: 1; height: 44px; border: 0; background: none; padding: 0; }
+.bars i { display: block; height: 5px; background: currentColor; opacity: 0.28; }
+.bars .on i { opacity: 1; }
+.steps { bottom: 0; gap: 8px; justify-content: space-between; align-items: center; padding: 8px 16px calc(14px + env(safe-area-inset-bottom)); pointer-events: none; }
+.steps > * { pointer-events: auto; background: var(--bg); }
+.steps a { padding: 6px 8px; font-size: var(--fs-meta); }
+.last .steps a { visibility: hidden; }
+.b { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 18px 5px; border: 3px solid currentColor; background: none; font: 900 var(--fs-title-s)/1 var(--display); text-transform: uppercase; text-decoration: none; }
+.b[disabled] { visibility: hidden; }
+.b.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* the cover and the lineup: a taped-up bill over the rings */
+.art > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.art::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(44px + env(safe-area-inset-top)); background: var(--bg); }
+.ring-pink { fill: var(--pink-fill); } .ring-blue { fill: var(--blue-fill); } .ring-ink { fill: var(--on-pink); } .ring-paper { fill: var(--paper); }
+.art .in { place-items: center; }
+.bill { position: relative; width: min(84vw, 460px); padding: 34px 30px 24px; background: var(--paper); color: var(--ink); transform: rotate(-2deg); box-shadow: 10px 10px 0 var(--ink); }
+@supports (color: light-dark(red, red)) { .bill { border: 3px solid light-dark(var(--paper), var(--ink)); } } /* black stock needs an edge against the dark rings */
+.bill h1 { font-size: clamp(5.25rem, min(27vw, 19vh), 9.375rem); line-height: 0.87; transform: skewX(-8deg); text-shadow: 5px 4px 0 var(--mis); }
+.bill h1 + p { margin-top: 20px; border-top: 3px solid; padding-top: 12px; }
+.tape { position: absolute; top: -14px; left: 50%; width: 120px; height: 28px; margin-left: -60px; background: var(--tape); transform: rotate(-3deg); clip-path: polygon(3px 0, 98% 0, 100% 15%, 98% 30%, 100% 47%, 98% 63%, 100% 80%, 98% 100%, 2px 100%, 0 84%, 3px 68%, 0 52%, 2px 35%, 0 18%); }
+
+/* the games */
+[aria-disabled="true"] { cursor: default; }
+.mine::after { content: "your guess"; font: 1rem/1 var(--marker); text-transform: none; }
+.days { display: grid; gap: 6px; }
+.days button { position: relative; display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 3px 12px 0; border: 3px solid var(--line); background: none; font: 900 var(--fs-title)/1 var(--display); text-transform: uppercase; text-align: left; }
+.days i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--mark); transition: width 0.5s; }
+.days .top i { background: var(--pink-fill); }
+[data-done] .days i { width: calc(var(--share) * 86%); }
+[data-done] .days .top span { color: var(--on-pink); }
+.days span, .days b { position: relative; }
+.days .mine::after { position: absolute; right: 52px; }
+.days .top.mine::after { right: calc(14% + 10px); color: var(--on-pink); } /* on its bar */
+.fake { display: grid; gap: 9px; }
+.fake li { background: var(--sheet); color: var(--ink); border: 3px solid var(--line); }
+.fake button { display: block; width: 100%; min-height: 48px; padding: 9px 13px 5px; border: 0; background: none; font: 900 1.5625rem/1 var(--display); text-transform: uppercase; text-align: left; }
+.fake button:focus-visible { outline-offset: -5px; }
+.fake li p { padding: 0 13px 7px; font-size: var(--fs-meta); line-height: 1.4; }
+.fake .on-day { white-space: nowrap; }
+[data-done] .fake button { min-height: 0; padding: 7px 13px 3px; }
+.fake li:has(.mine) { outline: 4px solid var(--pink-fill); }
+.fake .mine::after { content: none; }
+[data-done] .fake .made { background: var(--pink-fill); color: var(--on-pink); border-color: var(--pink-fill); }
+[data-done] .made button { text-decoration: line-through; text-decoration-thickness: 3px; }
+.fake li .stamp { display: inline-block; margin: 2px 0 6px 13px; padding: 6px 10px; background: var(--on-pink); color: var(--pink-fill); font: 1.25rem/1 var(--marker); transform: rotate(-5deg); }
+.marks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.marks button { position: relative; height: min(23vh, 200px); padding: 0 0 26px; border: 4px solid var(--line); background: none; font: 900 min(16vh, 140px)/1 var(--display); }
+.marks b { position: absolute; left: 10px; bottom: 8px; font: 600 var(--fs-small)/1 var(--mono); }
+.marks .mine::after { position: absolute; right: 10px; bottom: 8px; }
+[data-done] .marks .top { background: var(--pink-fill); color: var(--on-pink); }
+
+/* the fullest week */
+.week h2 { font-size: clamp(2.1875rem, min(10vw, 9vh), 5.25rem); }
+.fest { display: grid; gap: 10px; }
+.fest > li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; border-top: 3px solid; padding-top: 7px; }
+.show-date { font: 900 var(--fs-title-s)/0.9 var(--display); text-transform: uppercase; }
+.show-date span { display: block; font-size: 2.25rem; }
+.fest li li { line-height: 1.1; }
+.fest li li + li { margin-top: 8px; }
+.fest a, .fest .name { font: 900 var(--fs-title-s)/1 var(--display); text-transform: uppercase; text-decoration: none; }
+.fest small { font-size: var(--fs-meta); white-space: nowrap; }
+
+/* AI: the tall bars shoot up the first time the slide shows */
+.wave { display: flex; align-items: center; gap: 1px; height: min(38vh, 340px); }
+.wave i { flex: 1; height: 18%; background: currentColor; opacity: 0.55; }
+.wave .tall { height: 100%; background: var(--pale); opacity: 1; }
+.ready .wave .tall { transform: scaleY(0.18); }
+.ready .seen .wave .tall { transform: none; transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.5, 1) calc(var(--i) * 11ms + 0.25s); }
+
+.lineup .bill { width: min(90vw, 760px); padding: 26px 17px 16px; transform: rotate(-0.7deg); text-align: center; }
+.lineup h2 { font-size: clamp(2.5rem, min(12vw, 9vh), 4.75rem); }
+.names { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; margin-top: 10px; font: 900 clamp(1.4375rem, min(6.4vw, 4.6vh), 2.25rem)/1 var(--display); text-transform: uppercase; }
+.names a { display: block; padding: 6px 0 4px; text-decoration: none; }
+.bye { margin: 6px 0 10px; border-top: 3px solid; padding-top: 8px; font: clamp(1.1875rem, 5vw, 1.625rem)/1.25 var(--marker); color: var(--pink-t); }
+.tour-acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+#share { min-width: 170px; max-width: 100%; overflow-wrap: anywhere; }
+
+@media (max-height: 780px) {
+  .names a { padding: 2px 0; }
+  .lineup .bill { padding: 18px 17px 8px; }
+  .bye { margin: 3px 0 4px; padding-top: 4px; }
+  .tour-acts { gap: 6px; }
+}
+/* A phone with the browser's bars showing: each slide on one screen. */
+@media (max-width: 799px) and (max-height: 780px) {
+  .in { gap: 14px; padding-top: calc(46px + env(safe-area-inset-top)); padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .txt { gap: 8px; }
+  .week h2 { font-size: min(2.1875rem, 8.2vw); }
+  .fest { gap: 8px; }
+  .fest li li + li { margin-top: 6px; }
+}
+@media (max-width: 799px) and (max-height: 700px) {
+  .in { gap: 10px; }
+  .txt p { font-size: var(--fs-small); line-height: 1.4; }
+  .game h2 { font-size: min(2.25rem, 9.4vw); }
+  .days { gap: 4px; }
+  .fake { gap: 5px; }
+  [data-done] .fake button { padding: 5px 11px 1px; font-size: 1.375rem; }
+  .fake li p { padding: 0 11px 4px; font-size: var(--fs-label); }
+  .fake li .stamp { margin: 0 0 4px 11px; padding: 4px 8px; font-size: 1rem; }
+  .fest a, .fest .name { font-size: 1.125rem; }
+  .fest small { font-size: var(--fs-label); }
+}
+@media (min-width: 800px) {
+  .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .fest { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 24px; }
+  .fest > li { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .fest a, .fest .name { font-size: 1.6875rem; }
+  .fest li li + li { margin-top: 16px; }
+  .show-date { font-size: var(--fs-title); margin-bottom: 6px; }
+}
+@media (hover: hover) {
+  .fest a:hover { text-decoration: underline; }
+  .names a:hover { color: var(--pink-t); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .days i, .ready .wave .tall, .ready .seen .wave .tall { transform: none; transition: none; }
+}
+</style>

@@ -132,6 +132,18 @@ html.has-hint { scroll-padding-bottom: calc(var(--hint-h, 84px) + 12px); } /* ke
   transform: translate(3px, 2px); mix-blend-mode: var(--mis-blend); z-index: -1; white-space: inherit;
 }
 
+/* ---------- the year in review strip ---------- */
+/* Drops down on load. Its space is there from the start, so the page under it
+   doesn't move. */
+.tour-strip { overflow: hidden; }
+.tour-strip > div { display: flex; justify-content: center; align-items: stretch; padding-top: env(safe-area-inset-top); background: var(--pink-fill); color: var(--on-pink); animation: strip-down 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 0.3s backwards; }
+.tour-strip a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 0 6px 16px; font: 900 clamp(0.9375rem, 4.3vw, 1.5rem)/1 var(--display); text-transform: uppercase; text-align: center; text-decoration: none; }
+.tour-strip button { flex: 0 0 44px; border: 0; background: none; padding: 0; }
+.tour-strip :focus-visible { outline-color: currentColor; outline-offset: -5px; }
+.tour-strip:not([hidden]) ~ .mast { padding-top: 6px; } /* the strip has the notch covered */
+@keyframes strip-down { from { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { .tour-strip > div { animation: none; } }
+
 /* ---------- masthead ---------- */
 .mast { padding-top: calc(12px + env(safe-area-inset-top)); }
 /* nav and the icon buttons (search, theme) share a row: right of the logo on
@@ -758,6 +770,7 @@ mark {
   .mini-grid button.headliner:not(.past):hover { background: var(--pink-fill); }
   .day.has:hover { background: var(--paper-2); }
   .day.headliner:not(.past):hover { background: var(--pink-fill); }
+  .tour-strip a:hover { text-decoration: underline; }
   .foot .big a:hover { background: var(--on-blue); color: var(--blue-fill); }
   .btn:hover .out-arrow { transform: translate(0.15em, -0.15em); }
   .gig-bill a:hover { background: var(--on-pink); color: var(--pink-fill); text-decoration: none; } /* the 404's bill */

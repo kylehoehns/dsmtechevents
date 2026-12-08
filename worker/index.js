@@ -4,7 +4,7 @@
 // calendar views, link previews; docs/ANALYTICS.md), and passes Luma event photos through from
 // our own domain (see src/lib/luma.mjs). Everything else is static files,
 // served by Cloudflare before this runs (wrangler.jsonc routes only /api/*,
-// /img/luma/* and the share image here).
+// /img/luma/* and the share images here).
 //
 // Privacy: a click is stored as what kind of link, which group, which event,
 // and which part of the page. No IP address, cookie, user agent or anything
@@ -13,11 +13,12 @@ import { LUMA_HOST, LUMA_WIDTHS, LUMA_PATH } from '../src/lib/luma.mjs';
 import { startRefresh } from './refresh.js';
 
 // Outbound links, then the page's own signals: a search that found nothing,
-// an app install, an installed app being opened, a page load showing the calendar.
-const LINK_KINDS = ['rsvp', 'title', 'map', 'poster', 'later', 'past', 'meetup', 'website'];
-const KINDS = new Set([...LINK_KINDS, 'search-miss', 'install', 'app-open', 'calendar']);
+// an app install, an installed app being opened, a page load showing the
+// calendar, a year page shared, and its last slide reached.
+const LINK_KINDS = ['rsvp', 'title', 'map', 'poster', 'later', 'past', 'meetup', 'website', 'tour'];
+const KINDS = new Set([...LINK_KINDS, 'search-miss', 'install', 'app-open', 'calendar', 'share', 'tour-end']);
 // Which part of the site a link was clicked in (Layout.astro works it out).
-const FROMS = new Set(['this-week', 'next-week', 'later', 'further', 'headliners', 'recent', 'calendar', 'search', 'group-filter', 'groups-page', 'other']);
+const FROMS = new Set(['this-week', 'next-week', 'later', 'further', 'headliners', 'recent', 'calendar', 'search', 'group-filter', 'groups-page', 'tour', 'other']);
 const ID = /^[a-z0-9-]{1,120}$/i;
 // A search term as app.js sends it: lowercased, letters, digits and a few
 // marks (c#, .net, node.js), so an email address or anything odd is refused.
@@ -129,12 +130,14 @@ export default {
       }
       return new Response(null, { status: 204 });
     }
-    if (url.pathname === '/og-image-dark.png') {
+    // The site's share image, or a year page's, whose year goes where an event would.
+    const image = /^\/(?:og-image-dark|share\/(\d{4}))\.png$/.exec(url.pathname);
+    if (image) {
       const app = previewer(request.headers.get('User-Agent') ?? '');
       if (app && request.method === 'GET') {
         const ip = request.headers.get('CF-Connecting-IP') ?? '';
         if (!env.CLICK_LIMIT || (await env.CLICK_LIMIT.limit({ key: ip })).success) {
-          env.CLICKS?.writeDataPoint({ blobs: ['preview', '', '', app, ''], doubles: [1], indexes: ['none'] });
+          env.CLICKS?.writeDataPoint({ blobs: ['preview', '', image[1] ?? '', app, ''], doubles: [1], indexes: ['none'] });
         }
       }
       return env.ASSETS.fetch(request);
