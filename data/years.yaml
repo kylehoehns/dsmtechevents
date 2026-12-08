@@ -1,0 +1,34 @@
+# Hand-written extras for a year's page (/2026/). Optional: a year with none
+# still gets its page every December, without these two bits.
+#
+#   friday: the one Friday night event of the year. `id` is the event's, `text` finishes
+#     "The only Friday night show on our list was …". Left out if the year turns out to have had another.
+#   fake: real events and one made-up one, in the order they show; people tap the fake.
+#     The made-up one has only a `title`. `reveal` is the headline once someone taps.
+#     Each real one needs its event's `id` (see data/archive/), `say` (a short line) and `by` (who ran it).
+#     If an id isn't in that year's events, the whole slide is left out.
+
+2026:
+  friday:
+    id: iiba-e4b04f0f-e52e-4e1f-97da-d99c1b94326d
+    text: IIBA’s 20th birthday at the ballpark
+  fake:
+    reveal: We made up the chili
+    items:
+      - title: Axe throwing
+        id: issa-2026-holiday-event-in-partnership-with-devopsdsm-and-infragard-iowa
+        say: At a holiday party. In January.
+        by: ISSA, DevOpsDSM and InfraGard Iowa
+      - title: Candy from a car trunk
+        id: iiba-4015ea6b-10a3-436a-8d9f-5ebdc822aa32
+        say: Costumes encouraged.
+        by: IIBA and PMI
+      - title: How to rob a bank
+        id: issa-april-issa-des-moines-chapter-meeting
+        say: Legally. It’s a security tester’s job.
+        by: ISSA
+      - title: A chili cook-off judged by AI
+      - title: Tic-tac-toe, bot against bot
+        id: pyowa-315056917
+        say: For bragging rights.
+        by: Pyowa

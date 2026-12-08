@@ -630,6 +630,7 @@ mark {
 .add-page section > p { margin: 8px 0 0; }
 .add-page a:not(.btn) { color: var(--link-t); overflow-wrap: anywhere; }
 .foot .fine a { color: inherit; }
+.foot-tour { display: inline-block; padding: 6px 0; } /* a line of its own, right above another link: room to tap */
 .email-box { background: var(--pink-fill); color: var(--on-pink); padding: 16px 18px 18px; transform: rotate(-0.4deg); }
 .email-box .address { margin: 6px 0 12px; font: 700 clamp(1.125rem, 5vw, 1.625rem)/1.2 var(--mono); overflow-wrap: anywhere; }
 .email-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

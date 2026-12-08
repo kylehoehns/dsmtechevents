@@ -12,7 +12,7 @@ dashboard: **Analytics & Logs → Web Analytics → dsmtechevents.com**.
 
 How many people the site sends to each group's page. Every outbound link we
 want counted carries `data-click="<kind>"`; one listener in
-`src/layouts/Layout.astro` sends a small beacon to `/api/click` with that kind,
+`src/scripts/clicks.ts` sends a small beacon to `/api/click` with that kind,
 the groups from the nearest `data-groups`, and the event from the nearest
 `data-id`. The Worker (`worker/index.js`) writes one data point per host group
 (a joint meetup counts for each) to Workers Analytics Engine, dataset
@@ -22,7 +22,7 @@ the groups from the nearest `data-groups`, and the event from the nearest
 |-----------|---------------------------------------------------------------|
 | `blob1`   | kind (below)                                                  |
 | `blob2`   | group id (`pyowa`), empty for a conference with no group      |
-| `blob3`   | event id (`pyowa-316749553`), empty for group links           |
+| `blob3`   | event id (`pyowa-316749553`), empty for group links; the year (`2026`) for a year page's own signals |
 | `blob4`   | where: the part of the site for a click (below), the app for a preview |
 | `blob5`   | the term, for a search that found nothing; empty otherwise   |
 | `double1` | this point's share of the click: 1 ÷ the number of host groups |
@@ -34,12 +34,13 @@ click is one click, not one per host. (Points from before 2026-10-15 have no
 
 Kinds: `rsvp` (the card's button), `title` (the card's title), `map` (the
 venue), `poster` (a headliner's Tickets & info), `later` (a "Further out"
-row), `past` (a "Recently" row), `meetup` and `website` (the Groups page).
+row), `past` (a "Recently" row), `meetup` and `website` (the Groups page),
+`tour` (a link out on a year page, `/2026/`).
 A new kind has to be added to `KINDS` in the Worker too, or it is rejected.
 
 Where (`blob4`), worked out in the listener: `search` or `group-filter` when
 the list is filtered, otherwise `calendar`, `headliners`, `recent`,
-`groups-page`, or the list section the link sits in (`this-week`,
+`groups-page`, `tour` (a year page), or the list section the link sits in (`this-week`,
 `next-week`, `further`, `later` for the month sections), else `other`. The
 Worker keeps only those values.
 
@@ -61,12 +62,18 @@ The same dataset holds a few non-click points, kept out of the click counts:
 - `install` (the browser's `appinstalled`) and `app-open` (a page load in the
   installed app that didn't come from one of its own pages): openings, not
   people.
+- `share`: the year page's share button, once the share menu finished or the
+  link was copied (closing the menu doesn't count). Not where it was shared.
+- `tour-end`: a page load that reached a year page's last slide, once per load.
 - `preview`: written by the Worker, not the page. Apps that draw a link
-  preview (Slack, iMessage, Teams, LinkedIn…) fetch `/og-image-dark.png`; a
+  preview (Slack, iMessage, Teams, LinkedIn…) fetch `/og-image-dark.png`, or `/share/2026.png` for a year page; a
   person's browser looking at the page never does. The Worker runs first on
-  that path (`wrangler.jsonc`), keeps just the app's name from its bot's user
+  those paths (`wrangler.jsonc`), keeps just the app's name from its bot's user
   agent (`previewer()`), and serves the image as before. Apps cache
   previews, so this counts fewer than the real shares; search engines aren't counted.
+
+The weekly report puts each year page's views, finishes, shares and previews
+in one row.
 
 Nothing else is stored: no IP address, user agent, referrer or cookie.
 

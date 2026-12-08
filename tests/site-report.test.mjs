@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeRows, renderHeadline, renderReport, renderSignals, renderTraffic } from '../scripts/site-report.mjs';
+import { mergeRows, renderHeadline, renderReport, renderSignals, renderTraffic, tourRows } from '../scripts/site-report.mjs';
 import { bar, spark, trend } from '../scripts/report-md.mjs';
 
 const day = (key, visits, views) => ({ key, visits, views });
@@ -95,4 +95,15 @@ test('the site signals: where people click, searches that found nothing, the app
   assert.match(md, /\| iMessage \| 3 \|/);
   const empty = renderSignals({ where: [], misses: [], installs: 0, opens: 0, calendar: 0, previews: [] });
   assert.match(empty, /_None\._/);
+});
+
+test('each year page gets one row: views, finishes, shares and previews', () => {
+  const tours = tourRows({
+    paths: [day('/', 90, 120), day('/2026/', 40, 52), day('/2026', 1, 2), day('/2027/', 3, 4)],
+    ends: [{ key: '2026', clicks: 30 }], shares: [{ key: '2026', clicks: 6 }], previews: [{ key: '2026', clicks: 9 }],
+  });
+  assert.deepEqual(tours, [{ year: '2027', views: 4, ends: 0, shares: 0, previews: 0 }, { year: '2026', views: 54, ends: 30, shares: 6, previews: 9 }]);
+  const signals = { where: [], misses: [], installs: 0, opens: 0, calendar: 0, previews: [] };
+  assert.match(renderSignals({ ...signals, tours }), /\| `\/2026\/` \| 54 \| 30 \| 6 \| 9 \|/);
+  assert.doesNotMatch(renderSignals(signals), /Year in review/);
 });

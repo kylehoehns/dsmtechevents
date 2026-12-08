@@ -56,7 +56,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/img/luma/*", "/og-image-dark.png"]
+    "run_worker_first": ["/api/*", "/img/luma/*", "/og-image-dark.png", "/share/*"]
   },
   // Click counts land in Workers Analytics Engine; see docs/ANALYTICS.md for
   // how to query them.

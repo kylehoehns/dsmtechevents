@@ -1,0 +1,21 @@
+# Hand-written bits for the fixture's year page, /2025/ (tests/e2e/tour.spec.mjs).
+2025:
+  friday:
+    id: webgeeks-y18
+    text: a social on a roof
+  fake:
+    reveal: We made up the goat
+    items:
+      - title: A party on a roof
+        id: webgeeks-y18
+        say: In June.
+        by: Web Geeks
+      - title: A goat that writes Go
+      - title: Reading other people’s HTML
+        id: webgeeks-y23
+        say: Out loud.
+        by: Web Geeks
+      - title: Waking up a cold machine
+        id: webgeeks-y22
+        say: Serverless, so nobody’s machine.
+        by: Web Geeks

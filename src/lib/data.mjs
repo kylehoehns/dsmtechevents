@@ -54,6 +54,8 @@ export function loadData({ dataDir = path.resolve(process.env.DSM_DATA_DIR || 'd
     byId, events, upcoming, past, archive,
     // For Recent events on the home page, which adds each one once it's over.
     endingSoon: upcoming.filter((e) => Date.parse(e.end) <= now + CATCH_UP),
+    // Hand-written extras for the year pages (src/lib/year-in-review.mjs).
+    years: fs.existsSync(path.join(dataDir, 'years.yaml')) ? YAML.parse(fs.readFileSync(path.join(dataDir, 'years.yaml'), 'utf8')) : {},
     updatedAt: fetched.at(-1) ?? new Date(now).toISOString(),
     ...readStatus(dataDir, groups),
   };

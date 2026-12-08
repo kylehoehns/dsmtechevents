@@ -4,17 +4,22 @@ import { Font } from 'astro:assets';
 import { site } from '../lib/site.mjs';
 import { month, day, shortTime } from '../lib/format.mjs';
 import { toScript } from '../lib/jsonld.mjs';
+import { loadData } from '../lib/data.mjs';
+import { reviewYears } from '../lib/year-in-review.mjs';
 
 // headTitle replaces the whole <title> (for search); title gets " · DSM Tech Events".
+// image: a share image of the page's own, 2400×1260 like the site's; its path needs a ?v= too.
 // bare: just the page itself (fonts and head, no masthead, footer or their scripts), for /tv/.
 // search: the events page's search button and box (app.js runs them). Every
 // other page gets the same button as a link to /?search, so the nav row never
 // shifts between pages and search works from anywhere.
-interface Props { bare?: boolean; search?: boolean; title?: string; headTitle?: string; description?: string; noindex?: boolean; nav?: 'list' | 'calendar' | 'groups' | 'about' | 'organizers' | 'status' | null; updatedAt?: string; blurb?: string }
-const { bare = false, search = false, title, headTitle, description = site.tagline, noindex = false, nav = 'list', updatedAt, blurb } = Astro.props;
+interface Props { bare?: boolean; search?: boolean; title?: string; headTitle?: string; description?: string; noindex?: boolean; nav?: 'list' | 'calendar' | 'groups' | 'about' | 'organizers' | 'status' | null; updatedAt?: string; blurb?: string; image?: { path: string; alt: string } }
+const { bare = false, search = false, title, headTitle, description = site.tagline, noindex = false, nav = 'list', updatedAt, blurb, image } = Astro.props;
 const pageTitle = headTitle ?? (title ? `${title} · ${site.name}` : site.name);
 // Same time style as the event list: "Oct 8, 5:52a".
 const updated = updatedAt && `${month(updatedAt)} ${day(updatedAt)}, ${shortTime(updatedAt)}`;
+// The footer links the latest year in review, once there is one.
+const [tour] = bare ? [] : reviewYears(loadData());
 const canonical = new URL(Astro.url.pathname, site.url).href;
 // The commit Cloudflare built this page from (Workers Builds sets the
 // variable), so the refresh workflow can tell when its push is live.
@@ -50,10 +55,10 @@ const speculation = toScript({
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {/* ?v= changes whenever the image does: Slack and Messages cache previews by URL. */}
-    <meta property="og:image" content={new URL('/og-image-dark.png?v=5', site.url).href} />
+    <meta property="og:image" content={new URL(image?.path ?? '/og-image-dark.png?v=5', site.url).href} />
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
-    <meta property="og:image:alt" content={`${site.name}: meetups, user groups and conferences in Des Moines, Iowa`} />
+    <meta property="og:image:alt" content={image?.alt ?? `${site.name}: meetups, user groups and conferences in Des Moines, Iowa`} />
     <meta name="twitter:card" content="summary_large_image" />
     {/* Event photos come from Meetup; start that connection early. The service
         worker fetches them anonymously (CORS), hence crossorigin. */}
@@ -152,6 +157,7 @@ const speculation = toScript({
         ) : <div />}
         <div class="fine">
           {updated && <p>Last updated {updated}.</p>}
+          {tour && <p><a class="foot-tour" href={`/${tour}/`}>The {tour} Tour: the year in Des Moines tech</a></p>}
           <p>All times Central. <a href="/about/">About this site</a></p>
           <button type="button" class="install-app btn btn-solid" id="install-app" hidden>Install as an app</button>
         </div>
@@ -165,6 +171,7 @@ const speculation = toScript({
 
     <script>
       import '../scripts/broken-images.js';
+      import { beacon } from '../scripts/clicks';
 
       const store = {
         get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -192,36 +199,9 @@ const speculation = toScript({
       });
       showTheme();
 
-      // Count outbound clicks (docs/ANALYTICS.md): which kind of link, which
-      // group(s), which event, and which part of the site. Nothing about the
-      // visitor. sendBeacon survives the page being left, and a failure never
-      // gets in the way of the link. window.dsmBeacon is for app.js's own
-      // signals (a search that found nothing).
-      const beacon = (body: Record<string, unknown>) => {
-        if (!import.meta.env.PROD) return;
-        try { navigator.sendBeacon('/api/click', JSON.stringify(body)); } catch {}
-      };
+      // For app.js's own signals (a search that found nothing). Importing
+      // clicks.ts also starts counting the page's outbound clicks.
       (window as any).dsmBeacon = beacon;
-      // Where on the site: a filtered list first (search or one group), then
-      // the section the link sits in.
-      const whereFrom = (a: Element) => {
-        const params = new URLSearchParams(location.search);
-        if (a.closest('#day-panel, #calendar-view')) return 'calendar';
-        if (params.get('q')) return 'search';
-        if (params.get('group')) return 'group-filter';
-        if (a.closest('#headliners')) return 'headliners';
-        if (a.closest('#recent')) return 'recent';
-        if (location.pathname.startsWith('/groups')) return 'groups-page';
-        const heading = a.closest('[data-sec]')?.querySelector('h2')?.textContent?.trim();
-        if (heading) return { 'This week': 'this-week', 'Next week': 'next-week', 'Further out': 'further' }[heading] ?? 'later';
-        return 'other';
-      };
-      document.addEventListener('click', (ev) => {
-        const a = (ev.target as Element).closest<HTMLElement>('[data-click]');
-        if (!a) return;
-        const host = a.closest<HTMLElement>('[data-groups]');
-        beacon({ kind: a.dataset.click, groups: host?.dataset.groups?.split(' ').filter(Boolean) ?? [], event: a.closest<HTMLElement>('[data-id]')?.dataset.id ?? '', from: whereFrom(a) });
-      });
 
       // After the page has loaded: the worker's install downloads the whole site,
       // which shouldn't compete with this page's own fonts and images.

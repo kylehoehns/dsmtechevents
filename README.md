@@ -41,6 +41,7 @@ the group's own page.
 | **Headliners** | Conferences get a taped-up poster with a countdown. |
 | **Lobby TV** (`/tv/`) | A self-running slideshow for a screen at a coworking space or venue, with QR codes. Arrow keys step through it, space pauses, a click or F goes full screen. For a screen nobody tends, run Chrome in kiosk mode (`--kiosk <link>`) so a reload never brings the browser back. |
 | **Event screen** (`/tv/?event=…`) | One event on a venue's lobby TV: a countdown, the talk lineup, the group's next meetup and what else is coming up. Linked from the organizers page. |
+| **Year in review** (`/2026/`) | The year as a tour poster you swipe through, with a few guessing games and its own share image. Each year's page appears on December 1 and stays. |
 | **Print flyer** (`/print/`) | One Letter page with tear-off tabs, for a real corkboard. |
 | **For organizers** (`/organizers/`) | Getting listed, the event screen link, and a badge for a group's site. |
 | **Light and dark**, offline, installable | A service worker keeps the last copy; it installs as an app. |
