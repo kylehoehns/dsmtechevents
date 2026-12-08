@@ -8,12 +8,19 @@
 #     The made-up one has only a `title`. `reveal` is the headline once someone taps.
 #     Each real one needs its event's `id` (see data/archive/), `say` (a short line) and `by` (who ran it).
 #     If an id isn't in that year's events, the whole slide is left out.
+#   ai: ids of events that are about AI but don't say so in the title. The rest are found by title.
 
 2026:
   banner: 2027-01-01
   friday:
     id: iiba-e4b04f0f-e52e-4e1f-97da-d99c1b94326d
     text: IIBA’s 20th birthday at the ballpark
+  ai:
+    - dsmai-311239028 # DSPy and GEPA Optimization
+    - producttank-315588233 # The Best User Story I Never Wrote
+    - pyowa-315907190 # Roboflow
+    - luma-04xz1l03 # GitHub Dev Days
+    - cijug-317160798 # Nobody Reads the Bytecode
   fake:
     reveal: We made up the chili
     items:

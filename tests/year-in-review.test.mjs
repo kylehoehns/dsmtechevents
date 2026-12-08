@@ -71,10 +71,13 @@ test('the fake slide needs every real event and exactly one made-up one; a missi
   assert.equal(review(archive).fake, null);
 });
 
-test('AI needs a fair share of the titles, and whole words', () => {
+test('AI needs a fair share of the events, by whole words in the title or by hand', () => {
   const titled = (titles) => tuesdays().map((e, i) => ({ ...e, title: titles[i] ?? e.title }));
   assert.equal(review(titled(['Maintaining email', 'Agentic AI'])).ai, null);
   assert.equal(review(titled(['AI night', 'Copilot tips', 'Two agents', 'An LLM at home'])).ai.count, 4);
+  const archive = titled(['AI night', 'Copilot tips', 'Two agents', 'An LLM at home']);
+  const ai = [archive[0].id, archive[5].id, 'gone'];
+  assert.equal(review(archive, { years: { 2026: { ai } } }).ai.count, 5, 'a listed one counts once, and a missing one not at all');
 });
 
 test('the punctuation question runs only when exactly one mark is missing', () => {

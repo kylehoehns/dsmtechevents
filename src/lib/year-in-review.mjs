@@ -32,7 +32,7 @@ function eventsIn(year, { archive, events }) {
 
 export function yearInReview(year, data) {
   const list = eventsIn(year, data);
-  const { friday, fake } = data.years?.[year] ?? {};
+  const { friday, fake, ai } = data.years?.[year] ?? {};
   return {
     year: Number(year),
     events: list.length,
@@ -40,7 +40,7 @@ export function yearInReview(year, data) {
     days: weekdays(list, friday),
     week: fullestWeek(list, data.byId),
     fake: spotTheFake(list, fake),
-    ai: aiTitles(list),
+    ai: aboutAi(list, ai),
     marks: missingMark(list),
     lineup: lineup(list, data.byId),
   };
@@ -94,8 +94,9 @@ function spotTheFake(list, fake) {
 }
 
 // One bar per event, in date order; worth a slide only when it's a lot of them.
-function aiTitles(list) {
-  const bars = list.map((e) => AI.test(e.title));
+// `also` (data/years.yaml) lists the ones whose title doesn't say it.
+function aboutAi(list, also = []) {
+  const bars = list.map((e) => AI.test(e.title) || e.ids.some((id) => also.includes(id)));
   const count = bars.filter(Boolean).length;
   return count / list.length < 0.15 ? null : { bars, count };
 }
