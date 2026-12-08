@@ -47,4 +47,5 @@ suggested isn't evidence people want it; what reopens one is listed below.
 
 - A proposal for any of these starts from this table: what's changed since,
   against the "what would reopen it" column.
-- Not turned down: the Year in Review page (`/2026/`), built December 2026.
+- Not turned down: the Year in Review page (`/year-in-review/2026/`), built by hand
+  for 2026. Later years aren't automatic.

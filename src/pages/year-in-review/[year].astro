@@ -1,16 +1,17 @@
 ---
-// A year in review as a tour poster you swipe through: /2026/, then /2027/…
-// Each year's page appears by itself on December 1 and stays for good
-// (reviewYears). What it says comes from src/lib/year-in-review.mjs, plus the
-// optional hand-written bits in data/years.yaml; a slide that isn't true of a
-// year is left out. src/scripts/tour.ts runs the buttons and the games.
-import Layout from '../layouts/Layout.astro';
-import { loadData } from '../lib/data.mjs';
-import { site } from '../lib/site.mjs';
-import { INKS, rings } from '../lib/tour-art.mjs';
-import { reviewYears, yearInReview } from '../lib/year-in-review.mjs';
+// The year in review as a tour poster you swipe through:
+// /year-in-review/2026/. Only a year listed in data/years.yaml has a page;
+// nothing makes next year's, which may look nothing like this. What it says
+// comes from src/lib/year-in-review.mjs, plus the hand-written bits in that
+// file; a slide that stops being true is left out. src/scripts/tour.ts runs
+// the buttons and the games.
+import Layout from '../../layouts/Layout.astro';
+import { loadData } from '../../lib/data.mjs';
+import { site } from '../../lib/site.mjs';
+import { INKS, rings } from '../../lib/tour-art.mjs';
+import { yearInReview } from '../../lib/year-in-review.mjs';
 
-export const getStaticPaths = () => reviewYears(loadData()).map((year) => ({ params: { year } }));
+export const getStaticPaths = () => Object.keys(loadData().years).map((year) => ({ params: { year } }));
 
 const { year, events, groups, days, week, fake, ai, marks, lineup } = yearInReview(Astro.params.year!, loadData());
 const art = {
@@ -132,7 +133,7 @@ const out = (e: { id: string; groupIds: string[]; url?: string | null }) => ({ h
           </ul>
           <p class="bye">See you in {year + 1}</p>
           <div class="tour-acts">
-            <button type="button" class="b solid" id="share" data-url={new URL(`/${year}/`, site.url).href}>Share the tour</button>
+            <button type="button" class="b solid" id="share" data-url={new URL(`/year-in-review/${year}/`, site.url).href}>Share the tour</button>
             <a class="b" href="/">See what’s coming up</a>
           </div>
           <p class="sr-only" role="status" id="share-status"></p>
@@ -147,7 +148,7 @@ const out = (e: { id: string; groupIds: string[]; url?: string | null }) => ({ h
   </div>
 </Layout>
 
-<script>import '../scripts/tour';</script>
+<script>import '../../scripts/tour';</script>
 
 <style>
 /* Each slide is printed on one stock: paper, pink, blue or black. */
@@ -249,7 +250,7 @@ main { height: 100%; display: flex; overflow: auto hidden; scroll-snap-type: x m
 .names a { display: block; padding: 6px 0 4px; text-decoration: none; }
 .bye { margin: 6px 0 10px; border-top: 3px solid; padding-top: 8px; font: clamp(1.1875rem, 5vw, 1.625rem)/1.25 var(--marker); color: var(--pink-t); }
 .tour-acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-#share { min-width: 170px; }
+#share { min-width: 170px; max-width: 100%; overflow-wrap: anywhere; }
 
 @media (max-height: 700px) {
   .names a { padding: 2px 0; }

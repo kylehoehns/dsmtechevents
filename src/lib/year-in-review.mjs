@@ -1,14 +1,12 @@
-// Everything a year's page (/2026/, src/pages/[year].astro) says, worked out
-// from the archive plus whatever is still on the calendar that year, all in
+// Everything /year-in-review/2026/ (src/pages/year-in-review/[year].astro)
+// says, worked out from the archive plus whatever is still on the calendar that year, all in
 // Des Moines time. A joint meetup counts once. Groups and venues are never
 // ranked, and there are no RSVP counts. Every line is worded from the counts,
-// and a slide whose joke isn't true that year is null, so next year's page
-// can't print something false.
+// and a slide whose joke isn't true is null: December's events can still
+// change, and the page can't print something false.
 import { addDays, dayKey, day, fmt, month, monthName, weekday } from './format.mjs';
 import { archivedEvents, hostsLabel } from './joint.mjs';
 
-// Too few to be worth a page.
-const ENOUGH = 20;
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const FRIDAY = 4;
 const AI = /\bAI\b|\bGenAI\b|\bagentic\b|\bagents?\b|\bcopilot\b|\bLLMs?\b/i;
@@ -30,13 +28,6 @@ function eventsIn(year, { archive, events }) {
   const seen = new Set(done.flatMap((e) => e.ids));
   const rest = events.filter((e) => inYear(e) && !e.ids.some((id) => seen.has(id)));
   return [...done, ...rest].sort((a, b) => a.start.localeCompare(b.start));
-}
-
-// The years that have a page, newest first: from December 1, once most of the
-// year is in, and then for good.
-export function reviewYears(data, now = Date.now()) {
-  const years = new Set([...data.archive, ...data.events].map((e) => dayKey(e.start).slice(0, 4)));
-  return [...years].filter((y) => dayKey(now) >= `${y}-12-01` && eventsIn(y, data).length >= ENOUGH).sort().reverse();
 }
 
 export function yearInReview(year, data) {

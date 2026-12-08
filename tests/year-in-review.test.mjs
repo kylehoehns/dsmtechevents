@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { imageSize } from '../scripts/image-size.mjs';
 import { tourImage } from '../src/lib/tour-image.mjs';
-import { reviewYears, yearInReview } from '../src/lib/year-in-review.mjs';
+import { yearInReview } from '../src/lib/year-in-review.mjs';
 
 const byId = {
   pyowa: { id: 'pyowa', short: 'Pyowa' },
@@ -18,14 +18,6 @@ const onCalendar = ({ group, ...e }) => ({ ...e, groupIds: group ? [group] : [],
 const tuesdays = () => Array.from({ length: 24 }, (_, i) => rec(new Date(Date.UTC(2026, 0, 6 + i * 14)).toISOString().slice(0, 10)));
 const data = (archive, over = {}) => ({ archive, events: [], byId, years: {}, ...over });
 const review = (archive, over) => yearInReview('2026', data(archive, over));
-
-test("a year's page appears on December 1, Des Moines time, and stays", () => {
-  const d = data(tuesdays());
-  assert.deepEqual(reviewYears(d, Date.parse('2026-12-01T05:59:00Z')), []);
-  assert.deepEqual(reviewYears(d, Date.parse('2026-12-01T06:01:00Z')), ['2026']);
-  assert.deepEqual(reviewYears(d, Date.parse('2029-03-01T12:00:00Z')), ['2026']);
-  assert.deepEqual(reviewYears(data(tuesdays().slice(0, 19)), Date.parse('2026-12-05T12:00:00Z')), [], 'too few events');
-});
 
 test('an event counts once whether it is archived, ended but not archived yet, or still to come', () => {
   const [last, next] = [rec('2026-12-10'), rec('2026-12-15')];

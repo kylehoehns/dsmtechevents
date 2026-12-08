@@ -35,7 +35,7 @@ click is one click, not one per host. (Points from before 2026-10-15 have no
 Kinds: `rsvp` (the card's button), `title` (the card's title), `map` (the
 venue), `poster` (a headliner's Tickets & info), `later` (a "Further out"
 row), `past` (a "Recently" row), `meetup` and `website` (the Groups page),
-`tour` (a link out on a year page, `/2026/`).
+`tour` (a link out on a year page, `/year-in-review/2026/`).
 A new kind has to be added to `KINDS` in the Worker too, or it is rejected.
 
 Where (`blob4`), worked out in the listener: `search` or `group-filter` when

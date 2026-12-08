@@ -119,7 +119,7 @@ export function renderSignals({ where, misses, installs, opens, calendar, previe
     ...(tours.length ? [
       '**Year in review**: a share is the button on the last slide (the share menu or a copied link), and previews are links to the page drawn in an app.',
       '',
-      table(['Page', 'Views', 'Reached the end', 'Shared', 'Previews'], tours.map((t) => [`\`/${t.year}/\``, num(t.views), num(t.ends), num(t.shares), num(t.previews)])),
+      table(['Page', 'Views', 'Reached the end', 'Shared', 'Previews'], tours.map((t) => [`\`/year-in-review/${t.year}/\``, num(t.views), num(t.ends), num(t.shares), num(t.previews)])),
       '',
     ] : []),
   ].join('\n');
@@ -128,7 +128,7 @@ export function renderSignals({ where, misses, installs, opens, calendar, previe
 // Pure: the year pages' views (Web Analytics rows by path) and signals (rows
 // by year), as one row per year, newest first.
 export function tourRows({ paths, ends, shares, previews }) {
-  const views = paths.flatMap((r) => { const year = /^\/(\d{4})\/?$/.exec(r.key)?.[1]; return year ? [{ key: year, clicks: r.views }] : []; });
+  const views = paths.flatMap((r) => { const year = /^\/year-in-review\/(\d{4})\/?$/.exec(r.key)?.[1]; return year ? [{ key: year, clicks: r.views }] : []; });
   const years = [...new Set([views, ends, shares, previews].flat().map((r) => r.key))].sort().reverse();
   const of = (rows, year) => rows.filter((r) => r.key === year).reduce((n, r) => n + r.clicks, 0);
   return years.map((year) => ({ year, views: of(views, year), ends: of(ends, year), shares: of(shares, year), previews: of(previews, year) }));

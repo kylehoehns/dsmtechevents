@@ -2,10 +2,10 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { site } from '../lib/site.mjs';
-import { month, day, shortTime } from '../lib/format.mjs';
+import { month, day, shortTime, addDays } from '../lib/format.mjs';
 import { toScript } from '../lib/jsonld.mjs';
 import { loadData } from '../lib/data.mjs';
-import { reviewYears } from '../lib/year-in-review.mjs';
+import { localToUtc } from '../lib/time.mjs';
 
 // headTitle replaces the whole <title> (for search); title gets " · DSM Tech Events".
 // image: a share image of the page's own, 2400×1260 like the site's; its path needs a ?v= too.
@@ -18,8 +18,12 @@ const { bare = false, search = false, title, headTitle, description = site.tagli
 const pageTitle = headTitle ?? (title ? `${title} · ${site.name}` : site.name);
 // Same time style as the event list: "Oct 8, 5:52a".
 const updated = updatedAt && `${month(updatedAt)} ${day(updatedAt)}, ${shortTime(updatedAt)}`;
-// The footer links the latest year in review, once there is one.
-const [tour] = bare ? [] : reviewYears(loadData());
+// The strip at the top that points to the year in review, through the end of
+// its `banner` day (data/years.yaml). The page can be up to a day old, so the
+// browser checks the end too.
+const [tour] = bare ? [] : Object.entries<{ banner?: string }>(loadData().years)
+  .flatMap(([year, { banner }]) => (banner ? [{ year, until: localToUtc(addDays(banner, 1), '00:00') }] : []))
+  .filter((t) => Date.parse(t.until) > Date.now());
 const canonical = new URL(Astro.url.pathname, site.url).href;
 // The commit Cloudflare built this page from (Workers Builds sets the
 // variable), so the refresh workflow can tell when its push is live.
@@ -90,6 +94,23 @@ const speculation = toScript({
   <body>
     {bare ? <slot /> : <>
     <a class="sr-only skip" href="#main">Skip to content</a>
+    {tour && (<>
+    <aside class="tour-strip" id="tour-strip" aria-label="Year in review" data-year={tour.year} data-until={tour.until}>
+      <div>
+        <a href={`/year-in-review/${tour.year}/`}>The {tour.year} Tour: a year of Des Moines tech →</a>
+        <button type="button" aria-label="Dismiss">✕</button>
+      </div>
+    </aside>
+    <script is:inline>
+      // Over, or closed on this device before: gone before first paint, so nothing jumps.
+      {
+        const strip = document.getElementById('tour-strip');
+        let closed = null;
+        try { closed = localStorage.getItem('tour-strip'); } catch {}
+        strip.hidden = closed === strip.dataset.year || Date.now() >= Date.parse(strip.dataset.until);
+      }
+    </script>
+    </>)}
     <header class="mast">
       <div class="wrap">
         <div class="mast-body">
@@ -157,7 +178,6 @@ const speculation = toScript({
         ) : <div />}
         <div class="fine">
           {updated && <p>Last updated {updated}.</p>}
-          {tour && <p><a class="foot-tour" href={`/${tour}/`}>The {tour} Tour: the year in Des Moines tech</a></p>}
           <p>All times Central. <a href="/about/">About this site</a></p>
           <button type="button" class="install-app btn btn-solid" id="install-app" hidden>Install as an app</button>
         </div>
@@ -202,6 +222,12 @@ const speculation = toScript({
       // For app.js's own signals (a search that found nothing). Importing
       // clicks.ts also starts counting the page's outbound clicks.
       (window as any).dsmBeacon = beacon;
+
+      const strip = document.getElementById('tour-strip');
+      strip?.querySelector('button')!.addEventListener('click', () => {
+        strip.hidden = true;
+        store.set('tour-strip', strip.dataset.year!);
+      });
 
       // After the page has loaded: the worker's install downloads the whole site,
       // which shouldn't compete with this page's own fonts and images.

@@ -99,11 +99,11 @@ test('the site signals: where people click, searches that found nothing, the app
 
 test('each year page gets one row: views, finishes, shares and previews', () => {
   const tours = tourRows({
-    paths: [day('/', 90, 120), day('/2026/', 40, 52), day('/2026', 1, 2), day('/2027/', 3, 4)],
+    paths: [day('/', 90, 120), day('/year-in-review/2026/', 40, 52), day('/year-in-review/2026', 1, 2), day('/year-in-review/2027/', 3, 4)],
     ends: [{ key: '2026', clicks: 30 }], shares: [{ key: '2026', clicks: 6 }], previews: [{ key: '2026', clicks: 9 }],
   });
   assert.deepEqual(tours, [{ year: '2027', views: 4, ends: 0, shares: 0, previews: 0 }, { year: '2026', views: 54, ends: 30, shares: 6, previews: 9 }]);
   const signals = { where: [], misses: [], installs: 0, opens: 0, calendar: 0, previews: [] };
-  assert.match(renderSignals({ ...signals, tours }), /\| `\/2026\/` \| 54 \| 30 \| 6 \| 9 \|/);
+  assert.match(renderSignals({ ...signals, tours }), /\| `\/year-in-review\/2026\/` \| 54 \| 30 \| 6 \| 9 \|/);
   assert.doesNotMatch(renderSignals(signals), /Year in review/);
 });
