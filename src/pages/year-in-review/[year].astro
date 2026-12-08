@@ -252,11 +252,31 @@ main { height: 100%; display: flex; overflow: auto hidden; scroll-snap-type: x m
 .tour-acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 #share { min-width: 170px; max-width: 100%; overflow-wrap: anywhere; }
 
-@media (max-height: 700px) {
+@media (max-height: 780px) {
   .names a { padding: 2px 0; }
   .lineup .bill { padding: 18px 17px 8px; }
   .bye { margin: 3px 0 4px; padding-top: 4px; }
   .tour-acts { gap: 6px; }
+}
+/* A phone with the browser's bars showing: each slide on one screen. */
+@media (max-width: 799px) and (max-height: 780px) {
+  .in { gap: 14px; padding-top: calc(46px + env(safe-area-inset-top)); padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .txt { gap: 8px; }
+  .week h2 { font-size: min(2.1875rem, 8.2vw); }
+  .fest { gap: 8px; }
+  .fest li li + li { margin-top: 6px; }
+}
+@media (max-width: 799px) and (max-height: 700px) {
+  .in { gap: 10px; }
+  .txt p { font-size: var(--fs-small); line-height: 1.4; }
+  .game h2 { font-size: min(2.25rem, 9.4vw); }
+  .days { gap: 4px; }
+  .fake { gap: 5px; }
+  [data-done] .fake button { padding: 5px 11px 1px; font-size: 1.375rem; }
+  .fake li p { padding: 0 11px 4px; font-size: var(--fs-label); }
+  .fake li .stamp { margin: 0 0 4px 11px; padding: 4px 8px; font-size: 1rem; }
+  .fest a, .fest .name { font-size: 1.125rem; }
+  .fest small { font-size: var(--fs-label); }
 }
 @media (min-width: 800px) {
   .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
