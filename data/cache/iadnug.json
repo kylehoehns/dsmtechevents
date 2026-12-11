@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-10T23:20:34.989Z",
+  "fetchedAt": "2026-12-11T03:35:38.107Z",
   "logo": "https://secure.meetupstatic.com/photos/event/b/3/e/6/600_525706054.jpeg",
   "members": 1509,
-  "pastCount": 122,
-  "lastMet": "2026-11-06T00:00:00.000Z",
+  "pastCount": 123,
+  "lastMet": "2026-12-10T23:00:00.000Z",
   "events": [
     {
       "id": "iadnug-316779818",
@@ -52,7 +52,7 @@
       "online": false,
       "hybrid": true,
       "image": "https://secure.meetupstatic.com/photos/event/b/3/e/6/600_525706054.jpeg",
-      "going": 29,
+      "going": 28,
       "added": "2026-11-25T23:21:15.443Z"
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T15:21:07.402Z",
+  "fetchedAt": "2026-12-11T03:35:38.107Z",
   "logo": "https://pmi-centraliowa.org/static/img/logo-login.jpg",
   "events": [
     {
@@ -26,6 +26,19 @@
       "venue": "Paragon IT Professionals - Gray’s Landing Conference Room",
       "address": "220 SW 9th Street, Suite 150, Des Moines, IA, 50309",
       "added": "2026-11-05T18:05:50.027Z"
+    },
+    {
+      "id": "pmi-48354",
+      "sourceId": "48354",
+      "title": "Board Meeting",
+      "start": "2026-12-15T23:30:00.000Z",
+      "end": "2026-12-16T00:30:00.000Z",
+      "allDay": false,
+      "url": "https://pmi-centraliowa.org/calendar?eventId=48354",
+      "description": "Guests welcome by invitation",
+      "venue": "Online",
+      "address": null,
+      "added": "2026-12-11T03:35:38.107Z"
     },
     {
       "id": "pmi-48355",

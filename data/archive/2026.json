@@ -1332,5 +1332,26 @@
   "going": 15,
   "url": "https://www.meetup.com/iowa-microsoft-azure-user-group/events/317523431/",
   "description": "Summary: AI features are easy to demo. AI systems are hard to trust. Most enterprises aren't struggling to find AI use cases — they're struggling to build the foundation that makes those use cases safe to ship, scalable, and defensible when something goes wrong. In this session, we'll examine the architectural decisions that make an enterprise AI-ready on Azure: governance patterns using Azure AI Foundry and managed identity, integration strategies that keep AI capabilities inside your security boundary, and the operational model you need before you put an LLM anywhere near production data."
+ },
+ {
+  "id": "iadnug-317493551",
+  "group": "iadnug",
+  "title": "Hybrid .NET@ Night- GitHub Copilot: from Prompt to Pull Request Workshop",
+  "start": "2026-12-10T23:00:00.000Z",
+  "end": "2026-12-11T02:00:00.000Z",
+  "venue": "Lean Techniques, Inc.",
+  "going": 28,
+  "url": "https://www.meetup.com/iadnug/events/317493551/",
+  "description": "Agenda This will be a Hybrid workshop hosted on both Zoom and in-person at the Lean TECHniques office (9131 Northpark Dr in Johnston, IA). 5:00pm-5:15pm - Pizza, Beverages (Pop, Water), Socialize 5:15pm-8:10pm - Workshop 8:10pm-8:15pm - JetBrains giveaway GitHub Copilot: from Prompt to Pull Request Workshop In this workshop, we'll get hands on with GitHub Copilot. We'll start from the basics and ramp up to advanced workflows that will show you everything on how to get the most productivity out GitHub Copilot. We'll use the Copilot CLI, but we'll also show off the Copilot App, the future of"
+ },
+ {
+  "id": "iot-ff-december-2026",
+  "group": "iot",
+  "title": "Firmware Fellowship - December 2026",
+  "start": "2026-12-11T01:00:00.000Z",
+  "end": "2026-12-11T02:00:00.000Z",
+  "venue": "Area515, Des Moines Maker Space",
+  "url": "https://iowansofthings.com/ff-december-2026",
+  "description": "Join us for Firmware Fellowship for our summer series! This technical discussion series focuses on embedded firmware development best practices and provides a forum for developers to share expertise and learn from each other. We meet in a casual setting to share what we know and to learn from you! Don’t be afraid to join us, there won’t be any pop quizzes! Come nerd out with us on October 8th! We’ll be doing an open-source project review for an LED panel project. You are welcome to bring your current projects, in any state of completion to share! Event Agenda • 6:45 - Doors Open • 7:00 -"
  }
 ]
