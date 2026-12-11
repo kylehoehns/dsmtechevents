@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T19:04:17.883Z",
+  "fetchedAt": "2026-12-11T23:20:33.176Z",
   "logo": "https://secure.meetupstatic.com/photos/event/b/2/0/e/600_461265582.jpeg",
   "members": 1335,
   "pastCount": 39,
@@ -21,6 +21,23 @@
       "image": "https://secure.meetupstatic.com/photos/event/1/f/6/600_536520502.jpeg",
       "going": 6,
       "added": "2026-10-09T16:05:26.000Z"
+    },
+    {
+      "id": "aws-317792298",
+      "sourceId": "317792298",
+      "title": "Build Your Last-Minute Holiday Helper on AWS",
+      "start": "2026-12-17T22:00:00.000Z",
+      "end": "2026-12-18T00:00:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/aws-user-group-des-moines/events/317792298/",
+      "description": "**Agenda**\n\n* **Unwrapping re:Invent (15 min):** the top announcements for developers, each one revealed like a gift\n* **Live demo (15 min):** we build a Holiday Helper agent that suggests last minute gifts that actually ship on time, like your code should\n* **Hands-on lab (45 min):** add your own holiday tool to the agent and deploy it to AgentCore Runtime, with breakout room facilitators to help\n* **Demo Awards (15 min):** show off what you built and compete for prizes like Best Use Case, Most Inventive, and Chaotic Choice Award. Winners receive their choice of AWS or Kiro credits to keep building.\n\n**Holiday tool ideas for the lab**\n\n* **Gift planner:** suggests last minute gifts and splits your budget\n* **Party planner:** keeps track of who's bringing what to the holiday dinner\n* **Year-in-review writer:** drafts your end-of-year recap or holiday card message\n* **\"Is my AWS bill on the naughty list?\":** finds idle resources before the year ends\n\n**Before you join, you'll need:**\n\n* Knowledge of [Amazon Bedrock model choice](https://aws.amazon.com/bedrock/model-choice/ \"https://aws.amazon.com/bedrock/model-choice/\")\n* A Github account\n* An AWS free tier account\n\nPlease set up before the event so we can spend lab time building, not troubleshooting.\n\n**Bring the holiday spirit**\nUgly sweaters, festive backgrounds, and hot cocoa are encouraged but optional. Everyone's welcome, whatever (or however) you celebrate!\n**Speaker/Facilitator:** Lucas Swanson, Developer Advocate at AWS",
+      "venue": "Online",
+      "address": null,
+      "online": true,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/b/e/a/f/600_537528815.jpeg",
+      "going": 1,
+      "added": "2026-12-11T23:20:33.176Z"
     },
     {
       "id": "aws-316828991",
