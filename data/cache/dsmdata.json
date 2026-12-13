@@ -1,26 +1,10 @@
 {
-  "fetchedAt": "2026-12-11T23:20:33.176Z",
+  "fetchedAt": "2026-12-13T23:20:44.757Z",
   "logo": "https://secure.meetupstatic.com/photos/event/6/c/d/1/600_491667857.jpeg",
   "members": 2654,
   "pastCount": 111,
   "lastMet": "2026-10-20T21:00:00.000Z",
   "events": [
-    {
-      "id": "dsmdata-316271371",
-      "sourceId": "316271371",
-      "allDay": false,
-      "title": "Knowledge Graphs: The Memory Your Data Team Doesn't Have (Yet)",
-      "start": "2026-09-14T21:00:00.000Z",
-      "end": "2026-09-14T22:30:00.000Z",
-      "description": "Most teams relearn the same lessons over and over. Every investigation ends in a chat window or a one off notebook, and the hard won context evaporates the moment it closes. Knowledge Graphs turn an organization's scattered, hard-won expertise into a durable, machine-readable asset that both people and AI agents can use; continuously mined, source-attributed, and self-improving. Every answer you find once, you never have to find again. Learn once. Know forever.\n\nJoin Everette Petsinger, Data Scientist at John Deere, to see how it works and how your life will be changed forever.",
-      "url": "https://www.meetup.com/des-moines-data-analytics/events/316271371/",
-      "venue": "John Deere Financial",
-      "address": "6400 Northwest 86th Street, Johnston",
-      "online": false,
-      "hybrid": false,
-      "image": "https://secure.meetupstatic.com/photos/event/9/9/8/d/600_535839309.jpeg",
-      "going": 33
-    },
     {
       "id": "dsmdata-316389479",
       "sourceId": "316389479",

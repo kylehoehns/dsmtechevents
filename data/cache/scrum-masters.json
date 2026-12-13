@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T23:20:34.989Z",
+  "fetchedAt": "2026-12-13T23:20:44.757Z",
   "logo": "https://secure.meetupstatic.com/photos/event/9/b/7/5/600_512859797.jpeg",
   "members": 7667,
   "pastCount": 231,
@@ -86,7 +86,7 @@
       "online": true,
       "hybrid": false,
       "image": "https://secure.meetupstatic.com/photos/event/d/2/9/c/600_537233916.jpeg",
-      "going": 19,
+      "going": 20,
       "added": "2026-11-21T17:37:31.991Z"
     },
     {
@@ -105,6 +105,23 @@
       "image": "https://secure.meetupstatic.com/photos/event/d/a/d/b/600_537416027.jpeg",
       "going": 2,
       "added": "2026-12-04T08:45:20.814Z"
+    },
+    {
+      "id": "scrum-masters-317815347",
+      "sourceId": "317815347",
+      "title": "The AI SDLC Is Here. Does Scrum Still Matter? with Dave West",
+      "start": "2027-01-25T18:00:00.000Z",
+      "end": "2027-01-25T19:00:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/scrum-masters-of-the-universe/events/317815347/",
+      "description": "AI has changed how software gets built. Agents write code, review pull requests, and run tests, and one person can now do what used to take a team. So does Scrum still matter? Dave West, CEO of Scrum.org from 2015 to 2026 and now founder of Value Amplified, says yes, but not in the way most people think. The new AI SDLC is being designed right now, mostly by tooling vendors and engineering leaders. Dave argues that Scrum Masters, Product Owners, and agile coaches should shape it, because the hard part was never building. It's deciding what's worth building, making those decisions visible, and holding the bar on quality. In this conversation, Dave looks at what changes for Sprints, the Definition of Done, and the Scrum accountabilities when agents do the work. He also explains why this community is better placed than anyone to own what comes next.\n**Building got cheap. Deciding didn't. That's your job**",
+      "venue": "Online",
+      "address": null,
+      "online": true,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/7/0/a/6/600_537568838.jpeg",
+      "going": 8,
+      "added": "2026-12-13T23:20:44.757Z"
     }
   ]
 }
