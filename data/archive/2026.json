@@ -1353,5 +1353,16 @@
   "venue": "Area515, Des Moines Maker Space",
   "url": "https://iowansofthings.com/ff-december-2026",
   "description": "Join us for Firmware Fellowship for our summer series! This technical discussion series focuses on embedded firmware development best practices and provides a forum for developers to share expertise and learn from each other. We meet in a casual setting to share what we know and to learn from you! Don’t be afraid to join us, there won’t be any pop quizzes! Come nerd out with us on October 8th! We’ll be doing an open-source project review for an LED panel project. You are welcome to bring your current projects, in any state of completion to share! Event Agenda • 6:45 - Doors Open • 7:00 -"
+ },
+ {
+  "id": "scrum-masters-317526522",
+  "group": "scrum-masters",
+  "title": "Ask Me Anything with Paul Barrett",
+  "start": "2026-12-14T18:00:00.000Z",
+  "end": "2026-12-14T19:00:00.000Z",
+  "online": true,
+  "going": 24,
+  "url": "https://www.meetup.com/scrum-masters-of-the-universe/events/317526522/",
+  "description": "We are thrilled to welcome back Paul Barrett for another Ask Me Anything . . . and you set the agenda! Bring the retro that has been stuck on “it went fine” since March, or the question you’ve been too polite to ask your own coach. If you’ve joined Paul on a Wednesday for his weekly At The Core Of It Is People webinars, you already know how he likes these conversations to go: we start with something real and follow it wherever the people in it want to take it. If you haven’t been to one yet, think of this as the sampler. Some conversations will uncover an answer while others will reveal a"
  }
 ]
