@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T23:20:44.757Z",
+  "fetchedAt": "2026-12-14T01:59:35.178Z",
   "logo": "https://secure.meetupstatic.com/photos/event/9/b/7/5/600_512859797.jpeg",
   "members": 7667,
   "pastCount": 231,
@@ -86,8 +86,25 @@
       "online": true,
       "hybrid": false,
       "image": "https://secure.meetupstatic.com/photos/event/d/2/9/c/600_537233916.jpeg",
-      "going": 20,
+      "going": 21,
       "added": "2026-11-21T17:37:31.991Z"
+    },
+    {
+      "id": "scrum-masters-317816149",
+      "sourceId": "317816149",
+      "title": "New Year’s Resolutions Fail Without New Behaviors: Moving From Intake to Impact",
+      "start": "2027-01-08T18:00:00.000Z",
+      "end": "2027-01-08T19:00:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/scrum-masters-of-the-universe/events/317816149/",
+      "description": "Every January, teams and organizations set ambitious resolutions around speed, predictability, and value—yet by February, the same intake bottlenecks, process workarounds, and coordination drag are back. Good intentions aren't enough when the underlying habits and boundaries stay the same.\n\nJoin Tom Cagley and Jeremy Willets as they return to the Scrum Masters of the Universe Meetup to wish everyone a happy new year and discuss their newest book, “The Velocity STEPS: From Intake to Impact.” We’ll explore why relying on willpower or surface-level process tweaks falls short, how enabling behaviors and clear protocols protect flow, and practical experiments Scrum Masters and product leaders can use to turn New Year’s goals into durable everyday habits.\n\nTom and Jeremy’s new book is 50% off exclusively for the Scrum Masters of the Universe: [https://leanpub.com/thevelocitysteps/c/SMOTU50](https://leanpub.com/thevelocitysteps/c/SMOTU50)",
+      "venue": "Online",
+      "address": null,
+      "online": true,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/7/9/f/5/600_537571221.jpeg",
+      "going": 1,
+      "added": "2026-12-14T01:59:35.178Z"
     },
     {
       "id": "scrum-masters-317696312",
@@ -103,7 +120,7 @@
       "online": true,
       "hybrid": false,
       "image": "https://secure.meetupstatic.com/photos/event/d/a/d/b/600_537416027.jpeg",
-      "going": 2,
+      "going": 3,
       "added": "2026-12-04T08:45:20.814Z"
     },
     {
@@ -120,7 +137,7 @@
       "online": true,
       "hybrid": false,
       "image": "https://secure.meetupstatic.com/photos/event/7/0/a/6/600_537568838.jpeg",
-      "going": 8,
+      "going": 13,
       "added": "2026-12-13T23:20:44.757Z"
     }
   ]

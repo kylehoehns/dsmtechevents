@@ -1,26 +1,10 @@
 {
-  "fetchedAt": "2026-12-13T02:04:19.603Z",
+  "fetchedAt": "2026-12-14T01:59:35.178Z",
   "logo": "https://secure.meetupstatic.com/photos/event/4/8/2/4/600_521178468.jpeg",
   "members": 1355,
   "pastCount": 103,
   "lastMet": "2026-11-10T00:30:00.000Z",
   "events": [
-    {
-      "id": "webgeeks-312416823",
-      "sourceId": "312416823",
-      "allDay": false,
-      "title": "The Great Migration: An AI-Assisted Journey from TypeScript to Python",
-      "start": "2026-09-14T23:30:00.000Z",
-      "end": "2026-09-15T01:00:00.000Z",
-      "description": "Migrating an application from one programming language to another has traditionally been a time-consuming and risky process. But what changes when AI becomes part of the development team?\nDSM Web Geeks welcomes Daryle Foulke on Monday, September 14th from 6:30-8pm for a look at migrating a TypeScript application to Python with modern AI coding assistants. Through a live demonstration, Daryle will walk through the migration process, showing where AI can accelerate the translation of business logic and application structure and where human expertise remains essential. He’ll also cover some of the challenges developers can encounter along the way, including type-system differences, package ecosystem mismatches, and async programming differences between Node.js and Python.\nYou’ll learn approaches for prompting AI coding assistants, validating generated code with tests, and breaking a migration into small, verifiable increments.\n\nSpeaker Bio: Daryle is a Software Engineer at Source Allies with experience across cloud technologies and full-stack development. His technical background includes AWS, Python, Java, TypeScript, GraphQL, Terraform, and PostgreSQL, along with experience building enterprise software and working directly with clients.\n\nEvent Details:\nMonday, September 14th\n6:30 to 8pm\nHosted at Source Allies and streamed online\nFood and drinks provided for in-person attendees\n\nCheck out https://www.dsmwebgeeks.com/ for details on this and all future events.\n\nWe meet the second Monday of every month. Our topics focus on new trends and techniques in web development.",
-      "url": "https://www.meetup.com/des-moines-web-geeks/events/312416823/",
-      "venue": "Online",
-      "address": null,
-      "online": true,
-      "hybrid": false,
-      "image": "https://secure.meetupstatic.com/photos/event/8/7/c/5/600_535714757.jpeg",
-      "going": 16
-    },
     {
       "id": "webgeeks-312416826",
       "sourceId": "312416826",
