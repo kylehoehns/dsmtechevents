@@ -1,26 +1,10 @@
 {
-  "fetchedAt": "2026-12-07T19:04:17.883Z",
+  "fetchedAt": "2026-12-15T01:22:40.381Z",
   "logo": "https://secure.meetupstatic.com/photos/event/5/5/7/600_514381367.jpeg",
   "members": 1133,
   "pastCount": 32,
   "lastMet": "2026-11-17T23:30:00.000Z",
   "events": [
-    {
-      "id": "dsmai-316356573",
-      "sourceId": "316356573",
-      "allDay": false,
-      "title": "429 Problems: Scaling Systems Without Breaking Everything",
-      "start": "2026-09-15T22:30:00.000Z",
-      "end": "2026-09-16T00:30:00.000Z",
-      "description": "We’ll explore the real world tradeoffs of parallel processing through a case study of an AI pipeline that processes and analyzes large volumes of user-submitted political opinions. The system performs moderation, embedding generation, and downstream analysis using a distributed, event-driven architecture built on AWS.\n\nIn this session attendees will learn how to design scalable, resilient pipelines using parallel processing while avoiding common pitfalls like rate limits, throttling, and cascading failures. They’ll leave with practical patterns for building fault-tolerant systems, balancing throughput with external constraints, and handling partial failures gracefully.\n\nWe’ll break down how parallelism improves throughput and responsiveness, while also examining the less obvious challenges it introduces, such as rate limiting, back pressure, partial failures, and data consistency.\n\nWhile the case study uses AWS services, the architectural principles are cloud-agnostic and applicable to any distributed system handling high-throughput workloads.\n\n***\n\nSee you at the next DSM AI Event:\n5:30 - 6:00 - Socializing/Networking\n6:00 - Speaker begins",
-      "url": "https://www.meetup.com/des-moines-artificial-intelligence-group/events/316356573/",
-      "venue": "We Write Code",
-      "address": "130 E 3rd St Suite 202, Des Moines",
-      "online": false,
-      "hybrid": false,
-      "image": "https://secure.meetupstatic.com/photos/event/b/f/e/e/600_525949134.jpeg",
-      "going": 23
-    },
     {
       "id": "dsmai-316356587",
       "sourceId": "316356587",
