@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-14T23:20:45.392Z",
+  "fetchedAt": "2026-12-15T07:44:41.552Z",
   "logo": "https://secure.meetupstatic.com/photos/event/4/8/2/4/600_521178468.jpeg",
   "members": 1355,
-  "pastCount": 103,
-  "lastMet": "2026-11-10T00:30:00.000Z",
+  "pastCount": 104,
+  "lastMet": "2026-12-15T00:30:00.000Z",
   "events": [
     {
       "id": "webgeeks-312416826",
@@ -208,6 +208,23 @@
       "image": "https://secure.meetupstatic.com/photos/event/5/5/7/8/600_480561880.jpeg",
       "going": 3,
       "added": "2026-11-10T04:40:59.916Z"
+    },
+    {
+      "id": "webgeeks-xngjwrykcnbpb",
+      "sourceId": "xngjwrykcnbpb",
+      "title": "Web Geeks Monthly Meeting - New Trends in Web Development (TBD)",
+      "start": "2027-10-11T23:30:00.000Z",
+      "end": "2027-10-12T01:30:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/des-moines-web-geeks/events/xngjwrykcnbpb/",
+      "description": "Check out https://www.dsmwebgeeks.com/ for details on this and all future events.\n\nWe meet the second Monday of every month. Our topics focus on new trends and techniques in web development.",
+      "venue": "Online",
+      "address": null,
+      "online": true,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/5/5/7/8/600_480561880.jpeg",
+      "going": 3,
+      "added": "2026-12-15T07:44:41.552Z"
     }
   ]
 }
