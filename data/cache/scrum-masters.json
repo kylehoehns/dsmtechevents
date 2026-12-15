@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T23:20:45.392Z",
+  "fetchedAt": "2026-12-15T15:20:48.567Z",
   "logo": "https://secure.meetupstatic.com/photos/event/9/b/7/5/600_512859797.jpeg",
   "members": 7667,
   "pastCount": 232,
@@ -86,7 +86,7 @@
       "online": true,
       "hybrid": false,
       "image": "https://secure.meetupstatic.com/photos/event/d/2/9/c/600_537233916.jpeg",
-      "going": 24,
+      "going": 23,
       "added": "2026-11-21T17:37:31.991Z"
     },
     {
@@ -103,7 +103,7 @@
       "online": true,
       "hybrid": false,
       "image": "https://secure.meetupstatic.com/photos/event/7/9/f/5/600_537571221.jpeg",
-      "going": 7,
+      "going": 8,
       "added": "2026-12-14T01:59:35.178Z"
     },
     {
@@ -137,7 +137,7 @@
       "online": true,
       "hybrid": false,
       "image": "https://secure.meetupstatic.com/photos/event/7/0/a/6/600_537568838.jpeg",
-      "going": 37,
+      "going": 38,
       "added": "2026-12-13T23:20:44.757Z"
     }
   ]

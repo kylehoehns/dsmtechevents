@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-23T15:21:15.206Z",
+  "fetchedAt": "2026-12-15T15:20:48.567Z",
   "logo": "https://secure.meetupstatic.com/photos/event/7/b/c/a/600_535291690.jpeg",
   "members": 853,
   "pastCount": 53,
@@ -54,6 +54,23 @@
       "image": "https://secure.meetupstatic.com/photos/event/7/b/c/a/600_535291690.jpeg",
       "going": 19,
       "added": "2026-10-15T19:13:46.787Z"
+    },
+    {
+      "id": "producttank-317834306",
+      "sourceId": "317834306",
+      "title": "What Does It Really Take to Build Products People Love?",
+      "start": "2027-01-12T18:00:00.000Z",
+      "end": "2027-01-12T19:00:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/producttank-des-moines-ames/events/317834306/",
+      "description": "What does it really take to build products people love? Beyond functionality and solving user problems, the secret lies in creating emotional connections. Drawing on her work on **Product Delight** and her book *Product Delight: How to Make Your Product Stand Out with Emotional Connection*, Nesrine Changuel explores how product teams can move beyond building useful products to creating experiences that make people feel seen, valued, and genuinely connected. Through practical examples and real-world stories, she shares how Product Delight can become an intentional part of product strategy and everyday product decisions.",
+      "venue": "Online",
+      "address": null,
+      "online": true,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/7/b/c/a/600_535291690.jpeg",
+      "going": 2,
+      "added": "2026-12-15T15:20:48.567Z"
     }
   ]
 }
