@@ -1,26 +1,10 @@
 {
-  "fetchedAt": "2026-11-19T01:17:14.049Z",
+  "fetchedAt": "2026-12-16T04:46:34.015Z",
   "logo": "https://secure.meetupstatic.com/photos/event/7/8/6/c/600_460890828.jpeg",
   "members": 897,
   "pastCount": 79,
   "lastMet": "2026-11-10T23:30:00.000Z",
   "events": [
-    {
-      "id": "cijug-316358683",
-      "sourceId": "316358683",
-      "allDay": false,
-      "title": "CIJUG Social Networking Event",
-      "start": "2026-09-16T22:30:00.000Z",
-      "end": "2026-09-17T00:00:00.000Z",
-      "description": "Join the Central Iowa Java User Group on Wednesday, September 16th from 5:30 – 7pm at Source Allies for food, drinks, and conversation at a CIJUG social! No presentations. No coding sessions. Just a chance to spend some time with our local CIJUG members.\n\nOur regular meetups give us opportunities to learn about Java, the JVM, software engineering, and new technologies. This month, we're setting the technical topics aside and making time to get to know the people who make up our community.\nCome meet other developers from around Iowa, catch up with people you've met at past CIJUG events, make some new connections, and talk about whatever is on your mind. Java is optional.\n\nIt doesn’t matter if you've been attending CIJUG for years or have never been to one of our events before, you’re welcome to stop by.\n\nWednesday, September 16th, 2026\n5:30 to 7:00 PM\nHosted at Source Allies\nFood and drinks will be provided – hope to see you there!",
-      "url": "https://www.meetup.com/central-iowa-java-users-group/events/316358683/",
-      "venue": "Source Allies",
-      "address": "4501 NW Urbandale Dr, Urbandale",
-      "online": false,
-      "hybrid": false,
-      "image": "https://secure.meetupstatic.com/photos/event/3/9/a/7/600_535934759.jpeg",
-      "going": 13
-    },
     {
       "id": "cijug-316693968",
       "sourceId": "316693968",

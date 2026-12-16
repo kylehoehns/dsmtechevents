@@ -1375,5 +1375,15 @@
   "going": 10,
   "url": "https://www.meetup.com/des-moines-web-geeks/events/317321780/",
   "description": "DSM Web Geeks Holiday Show & Share 2026 We're wrapping up another year of DSM Web Geeks with one of our favorite annual traditions: the Holiday Show & Share! This is an evening dedicated to creativity, sharing ideas, and seeing what others in our community have been working on. Whether you've built something for work, experimented with a new technology, or picked up a creative hobby, we'd love to see it! What to Expect: Show Off Your Projects Bring something you've been working on and share it with the group! Projects of all kinds are welcome, including web development, software, design,"
+ },
+ {
+  "id": "pmi-48354",
+  "group": "pmi",
+  "title": "Board Meeting",
+  "start": "2026-12-15T23:30:00.000Z",
+  "end": "2026-12-16T00:30:00.000Z",
+  "venue": "Online",
+  "url": "https://pmi-centraliowa.org/calendar?eventId=48354",
+  "description": "Guests welcome by invitation"
  }
 ]
