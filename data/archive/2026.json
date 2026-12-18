@@ -1385,5 +1385,16 @@
   "venue": "Online",
   "url": "https://pmi-centraliowa.org/calendar?eventId=48354",
   "description": "Guests welcome by invitation"
+ },
+ {
+  "id": "aws-317792298",
+  "group": "aws",
+  "title": "Build Your Last-Minute Holiday Helper on AWS",
+  "start": "2026-12-17T22:00:00.000Z",
+  "end": "2026-12-18T00:00:00.000Z",
+  "online": true,
+  "going": 2,
+  "url": "https://www.meetup.com/aws-user-group-des-moines/events/317792298/",
+  "description": "Agenda * Unwrapping re:Invent (15 min): the top announcements for developers, each one revealed like a gift * Live demo (15 min): we build a Holiday Helper agent that suggests last minute gifts that actually ship on time, like your code should * Hands-on lab (45 min): add your own holiday tool to the agent and deploy it to AgentCore Runtime, with breakout room facilitators to help * Demo Awards (15 min): show off what you built and compete for prizes like Best Use Case, Most Inventive, and Chaotic Choice Award. Winners receive their choice of AWS or Kiro credits to keep building. Holiday tool"
  }
 ]
