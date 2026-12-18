@@ -340,6 +340,8 @@ async function apply(api, forumId, actions) {
       await api('PATCH', `/channels/${a.post}`, { name: a.name, archived: false });
       await api('PATCH', `/channels/${a.post}/messages/${a.post}`, message(a));
     } else if (a.type === 'close') {
+      // Discord won't lock a post it archived for quiet: reopen it first.
+      await api('PATCH', `/channels/${a.post}`, { archived: false });
       await api('PATCH', `/channels/${a.post}`, { archived: true, locked: true });
     } else if (a.type === 'cancel') {
       await api('PATCH', `/channels/${a.post}`, { archived: false });

@@ -188,12 +188,11 @@ test('a sync reads the bot\'s open posts, skips others and locked ones, and appl
   assert.deepEqual(writes[4][2], { name: COMING_UP, flags: 2, locked: true });
 });
 
-test('closing and cancelling write the right changes; a dry run writes nothing', async () => {
+test('closing (even a post Discord archived for quiet) and cancelling write the right changes; a dry run writes nothing', async () => {
   const done = ev({ id: 'done', start: '2026-11-01T00:00:00.000Z', end: '2026-11-01T02:00:00.000Z' });
   const gone = ev({ id: 'gone' });
   const setup = () => fakeDiscord({
-    threads: [{ id: 'p', parent_id: 'f', owner_id: 'bot', name: render(done).name, thread_metadata: {} }],
-    archived: [{ id: 'q', parent_id: 'f', owner_id: 'bot', name: render(gone).name, thread_metadata: { archived: true } }],
+    archived: [{ id: 'p', parent_id: 'f', owner_id: 'bot', name: render(done).name, thread_metadata: { archived: true } }, { id: 'q', parent_id: 'f', owner_id: 'bot', name: render(gone).name, thread_metadata: { archived: true } }],
     firsts: { p: { flags: V2, ...render(done) }, q: { flags: V2, ...render(gone) } },
   });
   const dry = setup();
@@ -202,11 +201,12 @@ test('closing and cancelling write the right changes; a dry run writes nothing',
   const real = setup();
   await syncEvents({ api: real.api, guildId: 'g', data: data([], [done]), now });
   assert.deepEqual(real.writes.map(([m, p, b]) => [m, p, b.locked ?? null]), [
-    ['PATCH', '/channels/p', true],
+    ['PATCH', '/channels/p', null], ['PATCH', '/channels/p', true],
     ['PATCH', '/channels/q', null], ['PATCH', '/channels/q/messages/q', null], ['PATCH', '/channels/q', true],
-    ['POST', '/channels/f/threads', null], ['PATCH', '/channels/new5', true],
+    ['POST', '/channels/f/threads', null], ['PATCH', '/channels/new6', true],
   ]);
-  assert.ok(real.writes[2][2].components && !('content' in real.writes[2][2]), 'a V2 post is cancelled through its components');
+  assert.deepEqual(real.writes[0][2], { archived: false }, 'a post Discord archived is reopened before it can be locked');
+  assert.ok(real.writes[3][2].components && !('content' in real.writes[3][2]), 'a V2 post is cancelled through its components');
 });
 
 test('a server without the #events forum fails loudly', async () => {
