@@ -1396,5 +1396,15 @@
   "going": 2,
   "url": "https://www.meetup.com/aws-user-group-des-moines/events/317792298/",
   "description": "Agenda * Unwrapping re:Invent (15 min): the top announcements for developers, each one revealed like a gift * Live demo (15 min): we build a Holiday Helper agent that suggests last minute gifts that actually ship on time, like your code should * Hands-on lab (45 min): add your own holiday tool to the agent and deploy it to AgentCore Runtime, with breakout room facilitators to help * Demo Awards (15 min): show off what you built and compete for prizes like Best Use Case, Most Inventive, and Chaotic Choice Award. Winners receive their choice of AWS or Kiro credits to keep building. Holiday tool"
+ },
+ {
+  "id": "pmi-48355",
+  "group": "pmi",
+  "title": "Volunteer Event: Wreaths Across America",
+  "start": "2026-12-19T16:00:00.000Z",
+  "end": "2026-12-19T17:30:00.000Z",
+  "venue": "McDivitt Grove Cemetery",
+  "url": "https://pmi-centraliowa.org/calendar?eventId=48355",
+  "description": "Thank you for volunteering to help place veterans' wreaths on the headstones of American Heroes as part of National Wreaths Across America Day! We thank you for your support! You’re welcome to bring your family and friends to National Wreaths Across America Day — no separate registration is required. Wreaths Across America ceremonies are open to the public, and everyone is invited to participate! If you haven’t yet sponsored a wreath, we encourage you to do so to help ensure that there are enough wreaths for every participant to place one in honor of our fallen heroes. Please make note of the"
  }
 ]
