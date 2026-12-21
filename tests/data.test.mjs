@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { mkdtempSync, cpSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { loadData, shortAddress, manualEvent, photoOf } from '../src/lib/data.mjs';
+import { loadData, shortAddress, manualEvent, photoOf, seriesKey } from '../src/lib/data.mjs';
 import { sameNight } from '../src/lib/joint.mjs';
 
 const dataDir = fileURLToPath(new URL('./fixtures/data', import.meta.url));
@@ -53,6 +53,17 @@ test('repeating meetups collapse into one row with a series summary', () => {
   assert.equal(monthly.length, 3);
   assert.deepEqual(monthly[0].series, { count: 3, rule: 'Every 2nd Monday', until: 'Jan 2027' });
   assert.ok(monthly.slice(1).every((e) => e.repeat));
+});
+
+// TAI names each TechBrew for its month ("TechBrew – January 2027"), so a
+// year of them only folds when the month and year are left out.
+test('titles that differ only by month or year are one series', () => {
+  const ev = (title, groupIds = ['techbrew']) => ({ title, groupIds });
+  assert.equal(seriesKey(ev('TechBrew – January 2027')), seriesKey(ev('TechBrew – Sept 2027')));
+  assert.equal(seriesKey(ev('Monthly Meetup (May)')), seriesKey(ev('Monthly Meetup (June)')));
+  assert.notEqual(seriesKey(ev('TechBrew – January 2027')), seriesKey(ev('TechBrew – Casey Decker, Sammons')), 'a named guest is its own card');
+  assert.notEqual(seriesKey(ev('TechBrew – January 2027')), seriesKey(ev('TechBrew – January 2027', ['webgeeks'])), 'other hosts, other series');
+  assert.notEqual(seriesKey(ev('Spring Social')), seriesKey(ev('Fall Social')), 'only months and years are left out');
 });
 
 test('hand-added events use Des Moines time and span days', () => {
