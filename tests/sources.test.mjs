@@ -9,6 +9,7 @@ import iibaChapter from '../scripts/sources/iiba-chapter.mjs';
 import issaChapter from '../scripts/sources/issa-chapter.mjs';
 import eventbrite from '../scripts/sources/eventbrite.mjs';
 import readLuma, { mirrorText } from '../scripts/sources/luma.mjs';
+import { calendarEvents } from '../scripts/sources/ical.mjs';
 import { decode, toText, richText, httpUrl, safeLinks, checkTimes } from '../scripts/sources/html.mjs';
 
 const fixture = (f) => fs.readFileSync(new URL(`./fixtures/${f}`, import.meta.url), 'utf8');
@@ -556,4 +557,31 @@ test('luma descriptions keep lists, line breaks and links', () => {
     p(text('bad', [{ type: 'link', attrs: { href: 'javascript:alert(1)' } }])),
     { type: 'horizontal_rule' },
   ] }), 'Line one\nRSVP [here](https://x.test/)\n\n- Pizza\n- Talks\n\n1. Doors\n\nbad');
+});
+
+// TAI made its 2027 TechBrews by copying December 2026's, and every copy kept
+// its UID. Keyed by UID, the last copy (December 2027) replaced the other 12.
+const vevent = (uid, start, title, extra = '') => `BEGIN:VEVENT\r\nSUMMARY:${title}\r\nUID:${uid}\r\n${extra}DTSTART;TZID=America/Chicago:${start}\r\nDTEND;TZID=America/Chicago:${start.slice(0, 9)}090000\r\nEND:VEVENT\r\n`;
+const calendar = (...events) => `BEGIN:VCALENDAR\r\nVERSION:2.0\r\n${events.join('')}END:VCALENDAR\r\n`;
+
+test('calendarEvents keeps every event when a feed repeats a UID', () => {
+  const uid = 'urn:uuid:63888ab4-06f4-4e88-842d-a66c9fcf9c97';
+  const events = calendarEvents(calendar(
+    vevent(uid, '20261210T080000', 'TechBrew – December 2026'),
+    vevent(uid, '20270114T080000', 'TechBrew – January 2027'),
+    vevent(uid, '20271209T080000', 'TechBrew – December 2027'),
+  ));
+  assert.deepEqual(events.map((e) => e.summary), ['TechBrew – December 2026', 'TechBrew – January 2027', 'TechBrew – December 2027']);
+  assert.equal(new Set(events.map((e) => e.uid)).size, 3, 'each copy gets its own UID');
+  assert.equal(events[0].uid, uid, 'the first keeps the feed\'s UID');
+});
+
+test('calendarEvents still treats a RECURRENCE-ID as a change to one date of a series', () => {
+  const uid = 'weekly@example.com';
+  const events = calendarEvents(calendar(
+    vevent(uid, '20270105T180000', 'Weekly', 'RRULE:FREQ=WEEKLY;COUNT=3\r\n'),
+    vevent(uid, '20270112T190000', 'Weekly, moved', 'RECURRENCE-ID;TZID=America/Chicago:20270112T180000\r\n'),
+  ));
+  assert.equal(events.length, 1, 'one series, not two events');
+  assert.equal(Object.values(events[0].recurrences ?? {})[0]?.summary, 'Weekly, moved');
 });
