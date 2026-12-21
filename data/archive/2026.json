@@ -1334,6 +1334,16 @@
   "description": "Summary: AI features are easy to demo. AI systems are hard to trust. Most enterprises aren't struggling to find AI use cases — they're struggling to build the foundation that makes those use cases safe to ship, scalable, and defensible when something goes wrong. In this session, we'll examine the architectural decisions that make an enterprise AI-ready on Azure: governance patterns using Azure AI Foundry and managed identity, integration strategies that keep AI capabilities inside your security boundary, and the operational model you need before you put an LLM anywhere near production data."
  },
  {
+  "id": "techbrew-techbrew-december-2026",
+  "group": "techbrew",
+  "title": "TechBrew – December 2026",
+  "start": "2026-12-10T14:00:00.000Z",
+  "end": "2026-12-10T15:00:00.000Z",
+  "venue": "West End Architectural Salvage",
+  "url": "https://www.technologyiowa.org/events/techbrew-december-2026/",
+  "description": "Join us for coffee and a tech discussion with featured guest, Steve McClure, Director of Information Technology at The Weitz Company. What to Expect: 8:00 – 8:15 a.m. | Networking 8:15 – 8:45 a.m. | Interview with Featured Guest Stick around after for more networking! ☕ Drip coffee provided by West End Salvage. Specialty drinks available for purchase. TechBrew is presented by Zirous"
+ },
+ {
   "id": "iadnug-317493551",
   "group": "iadnug",
   "title": "Hybrid .NET@ Night- GitHub Copilot: from Prompt to Pull Request Workshop",
