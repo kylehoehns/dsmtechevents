@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T22:16:12.667Z",
+  "fetchedAt": "2026-12-21T19:20:36.642Z",
   "logo": "https://secure.meetupstatic.com/photos/event/4/8/2/4/600_521178468.jpeg",
   "members": 1355,
   "pastCount": 104,
@@ -59,17 +59,17 @@
     {
       "id": "webgeeks-317824514",
       "sourceId": "317824514",
-      "title": "Web Geeks Monthly Meeting - New Trends in Web Development (TBD)",
+      "title": "NixOS: Functional Programming for Your Operating System",
       "start": "2027-01-12T00:30:00.000Z",
-      "end": "2027-01-12T02:30:00.000Z",
+      "end": "2027-01-12T02:00:00.000Z",
       "allDay": false,
       "url": "https://www.meetup.com/des-moines-web-geeks/events/317824514/",
-      "description": "Check out https://www.dsmwebgeeks.com/ for details on this and all future events.\n\nWe meet the second Monday of every month. Our topics focus on new trends and techniques in web development.",
+      "description": "NixOS: Functional Programming for Your Operating System\n\nMonday, January 11th, 6:30–8pm at Source Allies\n\nWe're kicking off a new year of DSM Web Geeks with Matt Morrison and an introduction to NixOS, a Linux distribution that takes a fundamentally different approach to managing your operating system.\n\nWhat if your entire operating system, including every package, configuration file, and service, was the output of a pure function? That's the premise behind NixOS, and it offers a different way to address familiar frustrations like conflicting dependencies, inconsistent development environments, and system upgrades that unexpectedly break things.\n\nDuring the session, Matt will build a real NixOS system live and demonstrate how atomic rollbacks allow you to return to a previous system configuration.\n\nWho Should Attend?\nNo previous experience with NixOS or functional programming is required. Whether you're a software developer, a Linux enthusiast, or someone curious about reproducible development environments, this session will help you understand how NixOS works and whether it's worth exploring for your own machines.\n\nAbout the Speaker\nMatthew Morrison is a software consultant with Source Allies. He excels when faced with difficult problems and has a knack for designing creative solutions that get the job done. He is a huge fan of automation, from development tools to infrastructure, and loves creating clean and intuitive application architecture and APIs.\n\nEvent Details\nDate: Monday, January 11th, 2027\nTime: 6:30–8pm\nLocation: Hosted at Source Allies\n\nCheck out https://www.dsmwebgeeks.com/ for details on this and all future events.\n\nWe meet the second Monday of every month. Our topics focus on new trends and techniques in web development.",
       "venue": "Online",
       "address": null,
       "online": true,
       "hybrid": false,
-      "image": "https://secure.meetupstatic.com/photos/event/5/5/7/8/600_480561880.jpeg",
+      "image": "https://secure.meetupstatic.com/photos/event/3/d/e/0/600_537675840.jpeg",
       "going": 4,
       "added": "2026-12-14T19:20:52.872Z"
     },
