@@ -12,6 +12,7 @@
 // scripts/csp.mjs), or the browser refuses to run it.
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { inlineScripts, scriptHash, scriptSrc, PLACEHOLDER } from './csp.mjs';
 import { assetList } from './sw-precache.mjs';
 
@@ -59,27 +60,19 @@ for (const file of pages) {
   }
 }
 
-// Page weight: the home page is the biggest (a card for every event in the
-// list). The calendar's other cards (past events, repeat dates) are in the
-// card pool, cards/index.html, which the calendar fetches when first opened:
-// it gets the same budget, and the two together get one too, since a visit
-// to the calendar loads both. Fail well before either gets slow on a phone.
-// The sizes are uncompressed; served, the pool is about a fifth of that
-// (352KB was 67KB gzipped). Raised from 350 when a full year of TechBrews
-// pushed the pool over; the pool's past rows grow every year, so it will
-// fill again unless they move out of it.
-const BUDGET_KB = 450;
-const kbOf = (rel) => fs.statSync(path.join(dist, rel)).size / 1024;
+// Page weight, gzipped, since that's what a phone downloads. The biggest page
+// is the card pool, cards/index.html (cards the home page doesn't print, plus
+// a row per past event for search), at 67KB in Dec 2026 and growing about
+// 20KB a year with the archive. The budget is set to catch a mistake (cards
+// printed twice, a runaway description), not that growth: this runs in the
+// data refresh too, and a slow creep shouldn't stop every group's updates.
+const BUDGET_KB = 200;
 for (const file of pages) {
-  const kb = fs.statSync(file).size / 1024;
-  if (kb > BUDGET_KB) problems.push(`${path.relative(dist, file)}: ${Math.round(kb)}KB of HTML, over the ${BUDGET_KB}KB budget`);
+  const kb = zlib.gzipSync(fs.readFileSync(file)).length / 1024;
+  if (kb > BUDGET_KB) problems.push(`${path.relative(dist, file)}: ${Math.round(kb)}KB gzipped, over the ${BUDGET_KB}KB budget`);
 }
 const POOL = path.join('cards', 'index.html');
 if (!fs.existsSync(path.join(dist, POOL))) problems.push(`${POOL}: missing (the calendar's day panel fetches it)`);
-else {
-  const both = kbOf('index.html') + kbOf(POOL);
-  if (both > BUDGET_KB * 1.5) problems.push(`index.html + ${POOL}: ${Math.round(both)}KB together, over the ${BUDGET_KB * 1.5}KB budget for a calendar visit`);
-}
 
 // Offline: sw.js must list every built CSS/JS/font file (scripts/sw-precache.mjs
 // fills it in), or a page loses its script or styles offline. Its pages must exist.
