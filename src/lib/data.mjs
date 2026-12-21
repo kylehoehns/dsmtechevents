@@ -271,7 +271,10 @@ function foldSeries(upcoming) {
 }
 
 // Exported for the screen picker on /organizers/, which lists each series once.
-export const seriesKey = (e) => `${e.groupIds.join('+')}|${e.title.trim().toLowerCase()}`;
+// Month names and years are left out, so a year of "TechBrew – January 2027",
+// "TechBrew – February 2027"… is one series like an identically titled one.
+const MONTH_OR_YEAR = /\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?|20\d\d)\b/g;
+export const seriesKey = (e) => `${e.groupIds.join('+')}|${e.title.toLowerCase().replace(MONTH_OR_YEAR, '').replace(/\s+/g, ' ').trim()}`;
 const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 // What the Groups page needs: next and last event, how many are coming up,
