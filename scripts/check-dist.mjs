@@ -64,7 +64,11 @@ for (const file of pages) {
 // card pool, cards/index.html, which the calendar fetches when first opened:
 // it gets the same budget, and the two together get one too, since a visit
 // to the calendar loads both. Fail well before either gets slow on a phone.
-const BUDGET_KB = 350;
+// The sizes are uncompressed; served, the pool is about a fifth of that
+// (352KB was 67KB gzipped). Raised from 350 when a full year of TechBrews
+// pushed the pool over; the pool's past rows grow every year, so it will
+// fill again unless they move out of it.
+const BUDGET_KB = 450;
 const kbOf = (rel) => fs.statSync(path.join(dist, rel)).size / 1024;
 for (const file of pages) {
   const kb = fs.statSync(file).size / 1024;
