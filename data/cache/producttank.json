@@ -1,26 +1,10 @@
 {
-  "fetchedAt": "2026-12-21T10:20:37.054Z",
+  "fetchedAt": "2026-12-21T23:20:39.243Z",
   "logo": "https://secure.meetupstatic.com/photos/event/7/b/c/a/600_535291690.jpeg",
   "members": 853,
   "pastCount": 53,
   "lastMet": "2026-11-17T22:30:00.000Z",
   "events": [
-    {
-      "id": "producttank-316421956",
-      "sourceId": "316421956",
-      "allDay": false,
-      "title": "End of Summer | Product Networking Mixer",
-      "start": "2026-09-22T21:30:00.000Z",
-      "end": "2026-09-22T23:00:00.000Z",
-      "description": "**ProductTank Des Moines/Ames** invites you to our **End of Summer**\n**Networking mixer**\n\n* Tuesday, Sept 22nd\n* 4:30 - 6 pm\n* Big Grove Brewery\n* Address: 555 17th St, Des Moines, IA 50309\n* **Pay your own way; come as you are!**\n\nGrab a beverage and unwind with fellow Product folks as we move into Fall!\nCasual conversation about Product, Tech, and Design.",
-      "url": "https://www.meetup.com/producttank-des-moines-ames/events/316421956/",
-      "venue": "Big Grove Brewery",
-      "address": "555 17th Street,, Des Moines",
-      "online": false,
-      "hybrid": false,
-      "image": "https://secure.meetupstatic.com/photos/event/7/b/c/a/600_535291690.jpeg",
-      "going": 15
-    },
     {
       "id": "producttank-316553691",
       "sourceId": "316553691",
