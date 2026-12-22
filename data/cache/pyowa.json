@@ -1,26 +1,10 @@
 {
-  "fetchedAt": "2026-12-04T08:45:20.814Z",
+  "fetchedAt": "2026-12-22T03:57:33.974Z",
   "logo": "https://secure.meetupstatic.com/photos/event/2/b/9/b/600_525311163.jpeg",
   "members": 329,
   "pastCount": 21,
   "lastMet": "2026-12-01T23:30:00.000Z",
   "events": [
-    {
-      "id": "pyowa-316355128",
-      "sourceId": "316355128",
-      "allDay": false,
-      "title": "Pybites Coding Exercises",
-      "start": "2026-09-22T22:30:00.000Z",
-      "end": "2026-09-23T00:00:00.000Z",
-      "description": "Pyowa returns on Tuesday, September 22nd from 5:30-7pm for a hands-on evening of Python coding with “Pybites Coding Exercises.”\n\nInstead of a traditional presentation, this meetup will give attendees time to work through coding exercises using Pybites, experiment with different approaches, and learn alongside other members of the local Python community.\n\nBring your laptop and work through challenges independently or pair with others! The evening is an opportunity to sharpen your skills, practice problem-solving, and learn from fellow developers.\n\nHosted in person at Source Allies. Food and drinks provided.",
-      "url": "https://www.meetup.com/pyowa-iowa-python-user-group/events/316355128/",
-      "venue": "Source Allies",
-      "address": "4501 NW Urbandale Dr, Urbandale",
-      "online": false,
-      "hybrid": false,
-      "image": "https://secure.meetupstatic.com/photos/event/2/c/e/a/600_535931498.jpeg",
-      "going": 5
-    },
     {
       "id": "pyowa-316749553",
       "sourceId": "316749553",
