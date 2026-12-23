@@ -1,26 +1,10 @@
 {
-  "fetchedAt": "2026-12-03T10:21:14.652Z",
+  "fetchedAt": "2026-12-23T10:20:37.270Z",
   "logo": "https://secure.meetupstatic.com/photos/event/5/e/8/6/600_526884198.jpeg",
   "members": 1082,
   "pastCount": 64,
   "lastMet": "2026-12-03T00:00:00.000Z",
   "events": [
-    {
-      "id": "devopsdsm-316404457",
-      "sourceId": "316404457",
-      "allDay": false,
-      "title": "SaltStack: Configuration Management From Cloud Images to Developer Desktops",
-      "start": "2026-09-23T23:00:00.000Z",
-      "end": "2026-09-24T00:00:00.000Z",
-      "description": "***SaltStack: Configuration Management From Cloud Images to Developer Desktops***\n\nConfiguration management doesn’t stop at servers. On Wednesday, September 23rd, DevOpsDSM welcomes John Lengeling from Source Allies for a look at how SaltStack can provide a consistent approach to configuration across cloud infrastructure, servers, and developer workstations.\n\nJohn will explore SaltStack’s architecture and how it can be used to build Azure images and AWS AMIs, manage server configurations, and provision developer desktops. He’ll also discuss how Infrastructure as Code and configuration automation can help teams reduce drift, improve consistency, speed up onboarding, and maintain reliable environments across platforms.\n\nThis session will offer a broader look at what configuration management can accomplish across an organization.\nDevOpsDSM meets from 6–7pm, hosted at Source Allies. Food and drinks provided.\n\n**Speaker Bio:** John Lengeling is a DevOps Engineer with more than 25 years of experience supporting embedded systems development and R&D organizations. His expertise includes infrastructure automation, CI/CD, cloud platforms, Infrastructure as Code, and configuration management. He focuses on helping engineering teams improve productivity, consistency, and scalability through automation and modern DevOps practices.",
-      "url": "https://www.meetup.com/devopsdsm/events/316404457/",
-      "venue": "Source Allies",
-      "address": "4501 NW Urbandale Dr, Urbandale",
-      "online": false,
-      "hybrid": false,
-      "image": "https://secure.meetupstatic.com/photos/event/d/6/f/0/600_535975024.jpeg",
-      "going": 10
-    },
     {
       "id": "devopsdsm-316781004",
       "sourceId": "316781004",
