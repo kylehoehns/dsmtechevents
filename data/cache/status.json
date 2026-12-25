@@ -1,1 +1,10 @@
-{}
+{
+  "issa": {
+    "kind": "fetch",
+    "since": "2026-12-25"
+  },
+  "techbrew": {
+    "kind": "fetch",
+    "since": "2026-12-25"
+  }
+}
