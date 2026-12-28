@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T10:20:37.270Z",
+  "fetchedAt": "2026-12-28T19:20:34.816Z",
   "logo": "https://secure.meetupstatic.com/photos/event/5/e/8/6/600_526884198.jpeg",
   "members": 1082,
   "pastCount": 64,
@@ -38,6 +38,23 @@
       "image": "https://secure.meetupstatic.com/photos/event/c/b/d/6/600_537172182.jpeg",
       "going": 13,
       "added": "2026-11-03T17:54:44.184Z"
+    },
+    {
+      "id": "devopsdsm-317992716",
+      "sourceId": "317992716",
+      "title": "Using AI Evals to Iterate on Your AI System",
+      "start": "2027-01-28T00:00:00.000Z",
+      "end": "2027-01-28T01:00:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/devopsdsm/events/317992716/",
+      "description": "Using AI Evals to Iterate on Your AI System\n\nHow do you know your prompts, tools, or AI system are actually getting better and doing what you want?\n\nJust like you test your code, you can incorporate evaluations (evals) into your AI development process to build confidence that your system handles the cases that matter. Evals provide a way to assess the effectiveness of changes and make more informed decisions as you iterate.\n\nFor our first DevOpsDSM meetup of 2027, Maria Jackson will explore how AI evals can help you evaluate and improve your AI systems with greater confidence.\n\nAbout the Speaker\n\nMaria Jackson has been an engineer for about a decade. She loves repeatable workflows and finding ways to make things easier so you can focus on what's important.\n\nEvent Details\nWhen: Wednesday, January 27th, 2027, 6-7pm\nWhere: Source Allies\nFood and drinks provided.\n\nCome connect with the local DevOps community as we kick off another year of technical learning and discussion!",
+      "venue": "Source Allies",
+      "address": "4501 NW Urbandale Dr, Urbandale, IA 50322",
+      "online": false,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/7/4/0/e/600_537749710.jpeg",
+      "going": 3,
+      "added": "2026-12-28T19:20:34.816Z"
     }
   ]
 }

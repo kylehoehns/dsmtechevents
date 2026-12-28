@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T03:57:33.974Z",
+  "fetchedAt": "2026-12-28T19:20:34.816Z",
   "logo": "https://secure.meetupstatic.com/photos/event/2/b/9/b/600_525311163.jpeg",
   "members": 329,
   "pastCount": 21,
@@ -38,6 +38,23 @@
       "image": "https://secure.meetupstatic.com/photos/event/5/3/1/2/600_536961266.jpeg",
       "going": 7,
       "added": "2026-11-03T17:54:44.184Z"
+    },
+    {
+      "id": "pyowa-317992768",
+      "sourceId": "317992768",
+      "title": "Show & Tell - Advent of Code Solutions",
+      "start": "2027-01-26T23:30:00.000Z",
+      "end": "2027-01-27T01:00:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/pyowa-iowa-python-user-group/events/317992768/",
+      "description": "Advent of Code: Show & Tell\n\nWe're kicking off Pyowa's 2027 meetup schedule with a community-driven Show & Tell focused on Advent of Code!\n\nAdvent of Code is an annual series of holiday-themed programming puzzles designed to challenge your problem-solving skills. The puzzles are a fun way to explore algorithms, practice programming, experiment with different approaches, or learn a new programming language.\n\nRather than having a scheduled speaker this month, we're inviting attendees to share their own Advent of Code solutions. Bring along a puzzle you particularly enjoyed, a clever solution you developed, an alternative approach you experimented with, or even a problem you're still trying to solve.\n\nWe'll compare solutions, discuss different techniques, and learn from how others approached the same challenges. While we're a Python user group, solutions written in other programming languages are welcome, too!\n\nYou don't need to have completed Advent of Code or have a solution prepared to attend. Come with your questions, curiosity, and willingness to learn from others.\n\nWhen: Tuesday, January 26th, 2027, 5:30–7:00 PM\nWhere: Hosted at Source Allies (In-person only event)\nFood and drinks provided.\n\nBring your laptop if you'd like to share your code or work through a puzzle with fellow attendees.",
+      "venue": "Source Allies",
+      "address": "4501 NW Urbandale Dr, Urbandale, IA 50322",
+      "online": false,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/7/4/7/c/600_537749820.jpeg",
+      "going": 1,
+      "added": "2026-12-28T19:20:34.816Z"
     }
   ]
 }
