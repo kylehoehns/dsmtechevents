@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T18:07:27.328Z",
+  "fetchedAt": "2026-12-29T23:20:40.010Z",
   "logo": "https://pmi-centraliowa.org/static/img/logo-login.jpg",
   "events": [
     {
@@ -96,7 +96,7 @@
       "id": "pmi-48356",
       "sourceId": "48356",
       "title": "2027 Professional Development Day - Save the date!",
-      "start": "2027-04-30T13:00:00.000Z",
+      "start": "2027-04-30T12:30:00.000Z",
       "end": "2027-04-30T21:30:00.000Z",
       "allDay": false,
       "url": "https://pmi-centraliowa.org/calendar?eventId=48356",
