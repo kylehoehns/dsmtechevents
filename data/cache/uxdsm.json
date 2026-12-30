@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-15T06:06:50.758Z",
+  "fetchedAt": "2026-12-30T23:20:37.534Z",
   "logo": "https://secure.meetupstatic.com/photos/event/8/a/f/c/600_535115580.jpeg",
   "members": 1108,
   "pastCount": 86,
@@ -21,6 +21,23 @@
       "image": "https://secure.meetupstatic.com/photos/event/8/2/f/c/600_536853532.jpeg",
       "going": 19,
       "added": "2026-10-29T02:30:54.073Z"
+    },
+    {
+      "id": "uxdsm-318022597",
+      "sourceId": "318022597",
+      "title": "New Year Kickoff Social",
+      "start": "2027-01-20T23:30:00.000Z",
+      "end": "2027-01-21T01:00:00.000Z",
+      "allDay": false,
+      "url": "https://www.meetup.com/experiencing-ux/events/318022597/",
+      "description": "You asked for a reason to get together. So we're skipping the presentations and talks, and kicking off 2027 with good ole in-person hang. Come solo or bring a coworker.\n\nJoin us Wednesday, Jan. 20, from 5:30 to 7 PM at Smash Park in West Des Moines.\n\nSocializing and networking was the most-requested item (22 of 26 people checked it) from our 2026 member survey. If you're in Des Moines and the surrounding area, come on over!\n\n**What to expect**\nPlay the free table games, try some arcade games or just grab a seat and talk. We picked Smash Park so there's plenty to do besides drink.\n\nCome and go as you please.\n\n**Who it's for**\nCentral Iowans in or people curious about UX, research, design or product.",
+      "venue": "Smash Park Des Moines",
+      "address": "6625 Coachlight Dr, West Des Moines, IA 50266",
+      "online": false,
+      "hybrid": false,
+      "image": "https://secure.meetupstatic.com/photos/event/d/0/e/7/600_537773479.jpeg",
+      "going": 1,
+      "added": "2026-12-30T23:20:37.534Z"
     }
   ]
 }
