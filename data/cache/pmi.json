@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T23:20:40.010Z",
+  "fetchedAt": "2026-12-31T15:20:39.373Z",
   "logo": "https://pmi-centraliowa.org/static/img/logo-login.jpg",
   "events": [
     {
@@ -95,12 +95,12 @@
     {
       "id": "pmi-48356",
       "sourceId": "48356",
-      "title": "2027 Professional Development Day - Save the date!",
+      "title": "2027 Professional Development Day",
       "start": "2027-04-30T12:30:00.000Z",
       "end": "2027-04-30T21:30:00.000Z",
       "allDay": false,
       "url": "https://pmi-centraliowa.org/calendar?eventId=48356",
-      "description": "Details to follow.",
+      "description": "Apr 30, 2027 7:30 AM - 4:30 PM \n\nIn today’s fast-paced business environment, project success requires far more than rigid frameworks and static plans. Rapid technological advancements, shifting organizational priorities, and evolving market demands mean that Business Analysts, Project Managers, and Product Leaders must excel in environments where the only constant is change.\n\n\"Navigating Ambiguity: Delivering in Times of Constant Change\" is Central Iowa’s premier joint professional development conference brought to you by the IIBA Central Iowa and PMI Central Iowa chapters.\n\nThis full-day event brings together regional practitioners, executives, and industry pioneers to move beyond surface-level buzzwords. You will gain actionable frameworks, real-world case studies, and practical tools to lead through uncertainty, harness emerging technologies, and consistently deliver high-value outcomes for your organization.\n\nConference Tracks\n\nOur session line-up is structured around three core tracks designed to deliver immediate, cross-functional value for Business Analysts, Project Managers, Agile Coaches, and Technology Leaders:\n\nStrategic Leadership & Adaptability\n\nNavigating ambiguity at the organizational level. Focuses on executive alignment, managing shifting priorities, driving strategic outcomes, and leading teams through change when direction is fluid.\n\nAI & Tech-Driven Delivery in Flux\n\nHarnessing innovation amidst constant technological shift. Explores practical applications of generative AI, predictive analytics, and automated workflows in requirements elicitation, risk forecasting, and project delivery.\n\nDynamic Execution & Delivering Value\n\nAdapting execution when traditional frameworks fall short. Covers hybrid delivery models (Agile/Waterfall), continuous backlog refinement, rapid prototyping, and de-risking high-ambiguity initiatives.",
       "venue": "Hilton Garden Inn",
       "address": "205 64th St., West Des Moines, IA, 50266",
       "added": "2026-11-23T23:21:12.649Z"
